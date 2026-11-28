@@ -235,6 +235,14 @@ export class EventsService {
     if (operation === "join") {
       if (joinedToEvent) throw eventErrors.alreadyJoined;
 
+      const count = await this.participantRepository.count({
+        where: { eventId },
+      });
+
+      if (event.maxParticipants && count >= event.maxParticipants) {
+        throw eventErrors.eventFull;
+      }
+
       const saved = await this.participantRepository.save({
         eventId,
         userId,
@@ -250,13 +258,6 @@ export class EventsService {
     }
 
     if (!joinedToEvent) throw eventErrors.notJoined;
-    const count = await this.participantRepository.count({
-      where: { eventId },
-    });
-
-    if (event.maxParticipants && count >= event.maxParticipants) {
-      throw eventErrors.eventFull;
-    }
 
     await this.participantRepository.delete({ eventId, userId });
 
