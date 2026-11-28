@@ -35,6 +35,11 @@ const eventErrors = {
     code: "NOT_JOINED",
     message: "You haven't joined this event before",
   },
+  eventFull: {
+    status: 409,
+    code: "EVENT_FULL",
+    message: "Event is full",
+  },
 } as const;
 
 export class EventsService {
@@ -245,6 +250,13 @@ export class EventsService {
     }
 
     if (!joinedToEvent) throw eventErrors.notJoined;
+    const count = await this.participantRepository.count({
+      where: { eventId },
+    });
+
+    if (event.maxParticipants && count >= event.maxParticipants) {
+      throw eventErrors.eventFull;
+    }
 
     await this.participantRepository.delete({ eventId, userId });
 
