@@ -1,9 +1,9 @@
 import useParticipants from "../hooks/use.participants";
 
 export function ParticipantList({ eventId }: { eventId: string }) {
-  const { data: participants, isFetching, isError } = useParticipants(eventId);
+  const { data: participants, isLoading, isError } = useParticipants(eventId);
 
-  if (isFetching) {
+  if (isLoading) {
     return <div>Loading...</div>;
   }
 
