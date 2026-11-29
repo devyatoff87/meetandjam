@@ -1,6 +1,7 @@
 import { getEvents } from "@/features/events/events.service";
 import type { EventCategory } from "@/features/events/types";
-import { EventsListWrapper } from "@/features/events/components/events.list.wrapper";
+import EventsFilter from "@/features/events/components/filter.form";
+import { EventList } from "@/features/events/components/list";
 
 type SearchParams = {
   page?: string;
@@ -26,7 +27,8 @@ export default async function EventsPage({
   return (
     <div className="container mx-auto p-4">
       <h1 className="mb-6 text-3xl font-bold">Events</h1>
-      <EventsListWrapper events={data.events} />
+      <EventsFilter />
+      <EventList events={data.events} />
     </div>
   );
 }

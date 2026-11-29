@@ -1,15 +1,9 @@
 import { EventCard } from "./card";
 import type { Event } from "../types";
 
-export function EventList({
-  events,
-  noEventsMsg = "No events found",
-}: {
-  events: Event[];
-  noEventsMsg?: string;
-}) {
+export function EventList({ events }: { events: Event[] }) {
   if (events.length === 0) {
-    return <p className="py-12 text-center text-muted-foreground">{noEventsMsg}</p>;
+    return <p className="py-12 text-center text-muted-foreground">No events</p>;
   }
 
   return (
