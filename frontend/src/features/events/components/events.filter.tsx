@@ -3,6 +3,10 @@
 import { ChangeEvent, useState } from "react";
 import { categories, filterNames } from "../constants";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { toDatetimeLocal, validateTodayOrFuture } from "@/lib/utils";
 
 export default function EventsFilter() {
   const searchParams = useSearchParams();
@@ -12,33 +16,10 @@ export default function EventsFilter() {
   const [location, setLocation] = useState(searchParams.get("location") || "");
   const [date, setDate] = useState(searchParams.get("date") || "");
   const [category, setCategory] = useState(searchParams.get("category") || "jam");
-  const [error, setError] = useState({ show: false, msg: "" });
-
-  function validateTodayOrFuture(userInput: string) {
-    const inputDate = new Date(userInput);
-
-    if (Number.isNaN(inputDate.getTime())) {
-      throw new Error("Некорректный формат даты");
-    }
-
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-
-    const startOfInputDay = new Date(
-      inputDate.getFullYear(),
-      inputDate.getMonth(),
-      inputDate.getDate(),
-    );
-
-    if (startOfInputDay.getTime() < startOfToday.getTime()) {
-      setError({
-        show: true,
-        msg: "The date is not correct",
-      });
-    }
-
-    return inputDate;
-  }
+  const [error, setError] = useState({
+    show: false,
+    message: "",
+  });
 
   function filterHandle(e: ChangeEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -62,23 +43,69 @@ export default function EventsFilter() {
 
   function submitHanlde(e: React.SubmitEvent<HTMLFormElement>): void {
     e.preventDefault();
-    validateTodayOrFuture(date);
+    try {
+      validateTodayOrFuture(date);
+      console.log("success");
+      setError({
+        show: false,
+        message: "",
+      });
+    } catch (error: any) {
+      setError({
+        show: true,
+        message: error.message as string,
+      });
+    }
   }
 
   return (
-    <div>
-      <form onChange={filterHandle} onSubmit={submitHanlde}>
-        <input placeholder="Search query" type="search" name={filterNames.search} />
-        <input placeholder="Location" type="search" name={filterNames.location} />
-        <input placeholder="Date" type="date" name={filterNames.date} />
-        {error.show && error.msg}
-        <select name={filterNames.categories}>
-          {categories.map((c, i) => {
-            return <option key={i}>{c.label}</option>;
-          })}
+    <form className="mb-8 flex gap-4" onChange={filterHandle} onSubmit={submitHanlde}>
+      <Field className="max-w-40">
+        <FieldLabel htmlFor="search">Search</FieldLabel>
+        <Input maxLength={64} placeholder="Search query" type="search" name={filterNames.search} />
+      </Field>
+      <Field className="max-w-40">
+        <FieldLabel htmlFor="location">Location</FieldLabel>
+        <Input maxLength={64} placeholder="Location" type="search" name={filterNames.location} />
+        <FieldError />
+      </Field>
+      <Field className="max-w-40">
+        <FieldLabel htmlFor="date">Date</FieldLabel>
+        <Input
+          defaultValue={toDatetimeLocal(new Date().toISOString()).slice(0, 10)}
+          placeholder="Date"
+          type="date"
+          name={filterNames.date}
+        />
+        {error && (
+          <FieldError
+            errors={[
+              {
+                message: error.message,
+              },
+            ]}
+          />
+        )}
+      </Field>
+
+      <Field className="max-w-40">
+        <FieldLabel htmlFor="category">Category</FieldLabel>
+        <select
+          name={filterNames.categories}
+          className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
+        >
+          {categories.map((cat) => (
+            <option key={cat.value} value={cat.value}>
+              {cat.label}
+            </option>
+          ))}
         </select>
-        <button>Search</button>
-      </form>
-    </div>
+        <FieldError />
+      </Field>
+      <Field>
+        <FieldLabel className="invisible">Search!</FieldLabel>
+        <Button className="max-w-40">Search</Button>
+      </Field>
+    </form>
   );
 }
