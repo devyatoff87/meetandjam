@@ -23,9 +23,9 @@ async function run() {
       );
     }
 
-    if (shouldSeedUsers) await seedUsers();
+    // if (shouldSeedUsers) await seedUsers();
     if (shouldSeedEvents) await seedEvents();
-    if (shouldSeedParticipants) await seedParticipants();
+    // if (shouldSeedParticipants) await seedParticipants();
 
     console.log("Seeding complete");
   } catch (error) {
