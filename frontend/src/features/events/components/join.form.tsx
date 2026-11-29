@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import useJoin from "../hooks/use.join.events";
 import { useRouter } from "next/navigation";
 import { Me } from "@/lib/api/types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useLeave from "../hooks/use.leave.events";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,16 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
   const leaveMutation = useLeave();
 
   const { data, isError: isJoinedError, isLoading: isJoinedLoading } = useMembership(event.id);
+
+  useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+      setMessage("");
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const isJoined = data?.isJoined;
 
@@ -64,7 +74,6 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
         onSuccess: () => {
           setError(false);
           setMessage("You left the event");
-          setTimeout(() => setMessage(""), 5000);
         },
         onError: () => {
           setError(true);
@@ -122,7 +131,7 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
           />
         </fieldset>
       )}
-      <Button disabled={note === "" && !isJoined}>
+      <Button type="submit" disabled={note === "" && !isJoined}>
         {isJoined !== undefined && !isJoined ? "Join" : "Leave"}
       </Button>
 
