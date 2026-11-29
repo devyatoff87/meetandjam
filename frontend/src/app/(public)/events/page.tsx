@@ -1,6 +1,6 @@
 import { getEvents } from "@/features/events/events.service";
 import type { EventCategory } from "@/features/events/types";
-import EventsFilter from "@/features/events/components/filter.form";
+import EventsFilter from "@/features/events/components/events.filter";
 import { EventList } from "@/features/events/components/list";
 
 type SearchParams = {
