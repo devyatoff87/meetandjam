@@ -1,5 +1,5 @@
 import { eventSchema } from "../event.schema";
-import { mockEventsSimple, mockEventsDumb } from "./event.mocks";
+import { mockEventsSimple, mockEventsDumb } from "./mocks";
 
 const errString = "should not succeed because ";
 

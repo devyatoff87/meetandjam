@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import useParticipants from "../hooks/use.participants";
-import { ParticipantList } from "../components/event.participants";
+import { ParticipantList } from "../components/participants";
 
 vi.mock("../hooks/use.participants", () => ({
   default: vi.fn(),

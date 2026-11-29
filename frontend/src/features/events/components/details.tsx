@@ -8,7 +8,7 @@ import { useDeleteEvent } from "@/features/events/hooks/use.delete.event";
 import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
-import { ParticipantList } from "./event.participants";
+import { ParticipantList } from "./participants";
 import useParticipants from "../hooks/use.participants";
 import useMembership from "../hooks/use.membership.event";
 

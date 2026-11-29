@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createEvent, deleteEvent, getEvents, updateEvent } from "../events.service";
 import { apiFetch } from "@/lib/api/client";
-import { mockEventsSimple, mockEventDetails } from "./event.mocks";
+import { mockEventsSimple, mockEventDetails } from "./mocks";
 
 vi.mock("@/lib/api/client", () => ({
   apiFetch: vi.fn(),

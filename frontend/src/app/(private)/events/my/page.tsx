@@ -1,6 +1,6 @@
 "use client";
 
-import { EventCard } from "@/features/events/components/event.card";
+import { EventCard } from "@/features/events/components/card";
 import { useMyEvents } from "@/features/events/hooks/use.my.events";
 
 export default function MyEvents() {

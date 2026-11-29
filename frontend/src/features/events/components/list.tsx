@@ -1,4 +1,4 @@
-import { EventCard } from "./event.card";
+import { EventCard } from "./card";
 import type { Event } from "../types";
 
 export function EventList({

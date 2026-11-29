@@ -1,7 +1,7 @@
 "use client";
 
 import { useMe } from "@/features/auth/hooks/use-me";
-import { EventList } from "@/features/events/components/event.list";
+import { EventList } from "@/features/events/components/list";
 import { Event } from "@/lib/api/types";
 import { useState } from "react";
 import useJoined from "../hooks/use.joined.events";

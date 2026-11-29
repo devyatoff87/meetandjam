@@ -1,4 +1,4 @@
-import { CreateEventForm } from "@/features/events/components/create.event.form";
+import { CreateEventForm } from "@/features/events/components/create.form";
 
 export default function CreateEventPage() {
   return (

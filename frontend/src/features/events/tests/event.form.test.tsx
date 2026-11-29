@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { EventForm } from "../components/event.form";
 import { eventSchema } from "../event.schema";
 import { EventFormValues } from "../event.schema";
-import { mockEventsSimple } from "./event.mocks";
+import { mockEventsSimple } from "./mocks";
 
 const { full } = mockEventsSimple;
 const { title, description, address, startsAt, category } = full;
