@@ -6,6 +6,7 @@ import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { EventFormValues } from "@/features/events/event.schema";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
+import { categories } from "../constants";
 
 type EventFormProps = {
   form: {
@@ -19,15 +20,6 @@ type EventFormProps = {
   pendingLabel: string;
   cancelFn: () => void;
 };
-
-const categories = [
-  { value: "jam", label: "Jam" },
-  { value: "word", label: "Word" },
-  { value: "theater", label: "Theater" },
-  { value: "standup", label: "Standup" },
-  { value: "dance", label: "Dance" },
-  { value: "another", label: "Another" },
-] as const;
 
 export function EventForm({ form, submitLabel, pendingLabel, cancelFn }: EventFormProps) {
   const { register, errors, submitHandle, isPending, errorMessage } = form;
