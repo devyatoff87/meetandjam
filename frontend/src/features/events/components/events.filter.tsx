@@ -9,13 +9,12 @@ import { Button } from "@/components/ui/button";
 import { toDatetimeLocal, validateTodayOrFuture } from "@/lib/utils";
 
 export default function EventsFilter() {
-  const searchParams = useSearchParams();
+  const params = useSearchParams();
   const router = useRouter();
-
-  const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [location, setLocation] = useState(searchParams.get("location") || "");
-  const [date, setDate] = useState(searchParams.get("date") || "");
-  const [category, setCategory] = useState(searchParams.get("category") || "jam");
+  const [search, setSearch] = useState(params.get("search") || "");
+  const [location, setLocation] = useState(params.get("location") || "");
+  const [date, setDate] = useState(params.get("date") || "");
+  const [category, setCategory] = useState(params.get("category") || "jam");
   const [error, setError] = useState({
     show: false,
     message: "",
@@ -41,15 +40,33 @@ export default function EventsFilter() {
     }
   }
 
+  function buildParams() {
+    const nextParams = new URLSearchParams();
+
+    const entries: Record<string, string> = {
+      [filterNames.search]: search.trim(),
+      [filterNames.location]: location.trim(),
+      [filterNames.date]: date,
+      [filterNames.categories]: category,
+    };
+
+    Object.entries(entries).forEach(([key, value]) => {
+      if (value) {
+        nextParams.set(key, value);
+      } else {
+        nextParams.delete(key);
+      }
+    });
+    return nextParams;
+  }
+
   function submitHanlde(e: React.SubmitEvent<HTMLFormElement>): void {
     e.preventDefault();
     try {
       validateTodayOrFuture(date);
-      console.log("success");
-      setError({
-        show: false,
-        message: "",
-      });
+      const queryString = buildParams().toString();
+      router.push(queryString ? `?${queryString}` : "?");
+      setError({ show: false, message: "" });
     } catch (error: any) {
       setError({
         show: true,
