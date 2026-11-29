@@ -13,8 +13,7 @@ export function ParticipantList({ eventId }: { eventId: string }) {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold">Event participants: {participants?.length}</h2>
-      {participants!.length < 1 && (
+      {participants && participants.length < 1 && (
         <div>This events has no participants yet. Feel free to join!</div>
       )}
       {participants?.map((p) => {

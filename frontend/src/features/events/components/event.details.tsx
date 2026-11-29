@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { ParticipantList } from "./event.participants";
+import useParticipants from "../hooks/use.participants";
+import useMembership from "../hooks/use.membership.event";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
@@ -16,6 +18,13 @@ export function EventDetails({ event }: { event: Event }) {
   const { data: me } = useMe();
   const isYourEvent = me?.id === event.ownerId;
   const mutation = useDeleteEvent();
+  const { data: participants } = useParticipants(event.id);
+  const { data: membership } = useMembership(event.id);
+
+  const participantsLength = participants?.length ?? 0;
+  const isLimitReached =
+    event.maxParticipants !== null && participantsLength >= event.maxParticipants;
+  const canLeave = Boolean(membership?.isJoined);
 
   const renderYourEventButtons = () => {
     return (
@@ -31,6 +40,22 @@ export function EventDetails({ event }: { event: Event }) {
         >
           {mutation.isPending ? "Deleting..." : "Delete"}
         </Button>
+      </div>
+    );
+  };
+
+  const renderParticipationForm = () => {
+    if (isLimitReached && !canLeave) {
+      return (
+        <h2 className="text-2xl font-bold">
+          Unfortunately the limit of participation on this event is reached
+        </h2>
+      );
+    }
+    return (
+      <div>
+        <h2 className="text-2xl font-bold">Join event as participant</h2>
+        <JoinForm event={event} me={me} />
       </div>
     );
   };
@@ -81,19 +106,15 @@ export function EventDetails({ event }: { event: Event }) {
       )}
       <Separator />
 
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex gap-4">
         <div className="w-[50%]">
+          <h2 className="text-2xl font-bold">Event participants: {participantsLength}</h2>
           <ParticipantList eventId={event.id} />
         </div>
         <div className="w-[50%]">
           <div className="border-gray-100">
             {isYourEvent && renderYourEventButtons()}
-            {!isYourEvent && (
-              <div>
-                <h2 className="text-2xl font-bold"> Join event as participant</h2>
-                <JoinForm event={event} me={me} />
-              </div>
-            )}
+            {!isYourEvent && renderParticipationForm()}
           </div>
         </div>
       </div>
