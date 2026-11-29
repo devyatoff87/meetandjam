@@ -6,3 +6,10 @@ export const categories = [
   { value: "dance", label: "Dance" },
   { value: "another", label: "Another" },
 ] as const;
+
+export const filterNames = {
+  search: "search",
+  location: "location",
+  date: "date",
+  categories: "categories",
+} as const;
