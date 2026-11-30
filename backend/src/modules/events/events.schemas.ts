@@ -76,6 +76,14 @@ const donationInfoSchema = z
   .optional()
   .meta({ example: "Minimum donation: 5 EUR" });
 
+const dateFilterSchema = z
+  .string()
+  .trim()
+  .refine((value) => !Number.isNaN(new Date(value).getTime()), {
+    message: "Invalid date format, expected YYYY-MM-DD or ISO string",
+  })
+  .optional();
+
 // ===== PARAMS SCHEMAS =====
 
 export const eventIdSchema = z.object({
@@ -100,6 +108,8 @@ export const allEventsSchema = z.object({
   search: z.string().optional().default("").meta({ example: "jazz" }),
   category: categorySchema.optional(),
   city: citySchema.optional(),
+  dateFrom: dateFilterSchema.meta({ example: "2026-11-30" }),
+  dateTo: dateFilterSchema.meta({ example: "2026-11-30" }),
 });
 
 // ===== BODY SCHEMAS =====

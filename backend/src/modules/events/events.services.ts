@@ -117,10 +117,19 @@ export class EventsService {
     search?: string;
     category?: CategorySlug;
     city?: string;
+    dateFrom?: string;
+    dateTo?: string;
   }) {
-    const { limit, page, search = "", category, city } = options;
+    const {
+      limit,
+      page,
+      search = "",
+      category,
+      city,
+      dateFrom,
+      dateTo,
+    } = options;
     const skip = (page - 1) * limit;
-
     const query = this.eventRepository
       .createQueryBuilder("event")
       .leftJoinAndSelect("event.category", "category");
@@ -138,6 +147,24 @@ export class EventsService {
 
     if (city) {
       query.andWhere("event.city ILIKE :city", { city: `%${city}%` });
+    }
+
+    if (dateFrom) {
+      const startBoundary = new Date(`${dateFrom}T00:00:00.000`);
+      if (!Number.isNaN(startBoundary.getTime())) {
+        query.andWhere("event.startsAt >= :dateFrom", {
+          dateFrom: startBoundary.toISOString(),
+        });
+      }
+    }
+
+    if (dateTo) {
+      const endBoundary = new Date(`${dateTo}T23:59:59.999`);
+      if (!Number.isNaN(endBoundary.getTime())) {
+        query.andWhere("event.startsAt <= :dateTo", {
+          dateTo: endBoundary.toISOString(),
+        });
+      }
     }
 
     const [events, total] = await query
