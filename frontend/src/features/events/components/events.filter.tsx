@@ -6,14 +6,20 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { toDatetimeLocal, validateTodayOrFuture } from "@/lib/utils";
+import { formatLocalDate, shiftDate, toDatetimeLocal, validateTodayOrFuture } from "@/lib/utils";
 
 export default function EventsFilter() {
   const params = useSearchParams();
   const router = useRouter();
+
+  const today = new Date();
+  const defaultFrom = formatLocalDate(today);
+  const defaultTo = formatLocalDate(shiftDate(today, 1, "months"));
+
   const [search, setSearch] = useState(params.get("search") || "");
   const [location, setLocation] = useState(params.get("location") || "");
-  const [date, setDate] = useState(params.get("date") || "");
+  const [dateFrom, setDateFrom] = useState(params.get("date-from") || defaultFrom);
+  const [dateTo, setDateTo] = useState(params.get("date-to") || defaultTo);
   const [category, setCategory] = useState(params.get("category") || "jam");
   const [error, setError] = useState({
     show: false,
@@ -31,8 +37,11 @@ export default function EventsFilter() {
       case filterNames.location:
         setLocation(val);
         break;
-      case filterNames.date:
-        setDate(val);
+      case filterNames.dateFrom:
+        setDateFrom(val);
+        break;
+      case filterNames.dateTo:
+        setDateTo(val);
         break;
       case filterNames.categories:
         setCategory(val);
@@ -46,7 +55,8 @@ export default function EventsFilter() {
     const entries: Record<string, string> = {
       [filterNames.search]: search.trim(),
       [filterNames.location]: location.trim(),
-      [filterNames.date]: date,
+      [filterNames.dateFrom]: dateFrom,
+      [filterNames.dateTo]: dateTo,
       [filterNames.categories]: category,
     };
 
@@ -63,7 +73,8 @@ export default function EventsFilter() {
   function submitHanlde(e: React.SubmitEvent<HTMLFormElement>): void {
     e.preventDefault();
     try {
-      validateTodayOrFuture(date);
+      validateTodayOrFuture(dateFrom);
+      validateTodayOrFuture(dateTo);
       const queryString = buildParams().toString();
       router.push(queryString ? `?${queryString}` : "?");
       setError({ show: false, message: "" });
@@ -87,13 +98,9 @@ export default function EventsFilter() {
         <FieldError />
       </Field>
       <Field className="max-w-40">
-        <FieldLabel htmlFor="date">Date</FieldLabel>
-        <Input
-          defaultValue={toDatetimeLocal(new Date().toISOString()).slice(0, 10)}
-          placeholder="Date"
-          type="date"
-          name={filterNames.date}
-        />
+        <FieldLabel htmlFor="date">Date range</FieldLabel>
+        <Input defaultValue={dateFrom} placeholder="Date" type="date" name={filterNames.dateFrom} />
+        <Input defaultValue={dateTo} placeholder="Date" type="date" name={filterNames.dateTo} />
         {error && (
           <FieldError
             errors={[
