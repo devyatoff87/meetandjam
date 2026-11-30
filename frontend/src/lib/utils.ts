@@ -117,6 +117,7 @@ export const queryParamsBuilder = (query: EventsQuery = {}) => {
   if (query.limit) qs.set("limit", String(query.limit));
   if (query.search) qs.set("search", query.search);
   if (query.category) qs.set("category", query.category);
+  if (query.city) qs.set("city", query.city);
 
   return qs.toString() ? `?${qs}` : "";
 };

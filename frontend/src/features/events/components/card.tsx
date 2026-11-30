@@ -16,7 +16,7 @@ export function EventCard({ event }: { event: Event }) {
         <CardContent className="space-y-2 text-sm text-muted-foreground">
           <p className="line-clamp-2">{event.description}</p>
           <p>{new Date(event.startsAt).toLocaleDateString()}</p>
-          <p className="line-clamp-1">{event.address}</p>
+          <p className="line-clamp-1">{event.city}</p>
         </CardContent>
       </Card>
     </Link>

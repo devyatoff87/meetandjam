@@ -77,7 +77,9 @@ export function EventDetails({ event }: { event: Event }) {
         </div>
         <div>
           <p className="text-muted-foreground">Where</p>
-          <p>{event.address}</p>
+          <p>
+            {event.address}, {event.city}
+          </p>
         </div>
         {event.entryPrice !== null && (
           <div>

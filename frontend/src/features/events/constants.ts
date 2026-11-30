@@ -9,8 +9,8 @@ export const categories = [
 
 export const filterNames = {
   search: "search",
-  location: "location",
+  city: "city",
   dateFrom: "date-from",
   dateTo: "date-to",
-  categories: "categories",
+  category: "category",
 } as const;

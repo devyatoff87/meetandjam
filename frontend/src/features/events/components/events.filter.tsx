@@ -17,7 +17,7 @@ export default function EventsFilter() {
   const defaultTo = formatLocalDate(shiftDate(today, 1, "months"));
 
   const [search, setSearch] = useState(params.get("search") || "");
-  const [location, setLocation] = useState(params.get("location") || "");
+  const [city, setCity] = useState(params.get("city") || "");
   const [dateFrom, setDateFrom] = useState(params.get("date-from") || defaultFrom);
   const [dateTo, setDateTo] = useState(params.get("date-to") || defaultTo);
   const [category, setCategory] = useState(params.get("category") || "jam");
@@ -34,8 +34,8 @@ export default function EventsFilter() {
       case filterNames.search:
         setSearch(val);
         break;
-      case filterNames.location:
-        setLocation(val);
+      case filterNames.city:
+        setCity(val);
         break;
       case filterNames.dateFrom:
         setDateFrom(val);
@@ -43,7 +43,7 @@ export default function EventsFilter() {
       case filterNames.dateTo:
         setDateTo(val);
         break;
-      case filterNames.categories:
+      case filterNames.category:
         setCategory(val);
         break;
     }
@@ -54,10 +54,10 @@ export default function EventsFilter() {
 
     const entries: Record<string, string> = {
       [filterNames.search]: search.trim(),
-      [filterNames.location]: location.trim(),
+      [filterNames.city]: city.trim(),
       [filterNames.dateFrom]: dateFrom,
       [filterNames.dateTo]: dateTo,
-      [filterNames.categories]: category,
+      [filterNames.category]: category,
     };
 
     Object.entries(entries).forEach(([key, value]) => {
@@ -93,8 +93,8 @@ export default function EventsFilter() {
         <Input maxLength={64} placeholder="Search query" type="search" name={filterNames.search} />
       </Field>
       <Field className="max-w-40">
-        <FieldLabel htmlFor="location">Location</FieldLabel>
-        <Input maxLength={64} placeholder="Location" type="search" name={filterNames.location} />
+        <FieldLabel htmlFor="city">city</FieldLabel>
+        <Input maxLength={64} placeholder="city" type="search" name={filterNames.city} />
         <FieldError />
       </Field>
       <Field className="max-w-40">
@@ -115,7 +115,7 @@ export default function EventsFilter() {
       <Field className="max-w-40">
         <FieldLabel htmlFor="category">Category</FieldLabel>
         <select
-          name={filterNames.categories}
+          name={filterNames.category}
           className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
         >
           {categories.map((cat) => (
