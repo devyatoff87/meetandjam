@@ -6,32 +6,102 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const toDatetimeLocal = (iso: string) => {
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
+type DateUnit = "years" | "months" | "days";
 
-export function validateTodayOrFuture(userInput: string) {
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+function startOfDay(date: Date): Date {
+  const copy = new Date(date.getTime());
+  copy.setHours(0, 0, 0, 0);
+  return copy;
+}
+
+function parseInputDate(input: Date | string | number): Date {
+  if (input instanceof Date) {
+    return new Date(input.getTime());
+  }
+
+  if (typeof input === "string") {
+    const ymdMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.trim());
+    if (ymdMatch) {
+      const year = Number(ymdMatch[1]);
+      const month = Number(ymdMatch[2]);
+      const day = Number(ymdMatch[3]);
+      return new Date(year, month - 1, day);
+    }
+  }
+
+  return new Date(input);
+}
+
+function shiftCalendarMonth(date: Date, totalMonthsToAdd: number): Date {
+  const result = new Date(date.getTime());
+  const originalDay = result.getDate();
+  const targetMonthIndex = result.getMonth() + totalMonthsToAdd;
+
+  result.setDate(1);
+  result.setMonth(targetMonthIndex);
+
+  const lastDayOfMonth = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+
+  result.setDate(Math.min(originalDay, lastDayOfMonth));
+  return result;
+}
+
+export function shiftDate(
+  input: Date | string | number,
+  amount: number,
+  unit: DateUnit = "days",
+): Date {
+  const date = parseInputDate(input);
+
+  if (Number.isNaN(date.getTime())) {
+    throw new Error("Некорректная дата");
+  }
+
+  switch (unit) {
+    case "years":
+      return shiftCalendarMonth(date, amount * 12);
+    case "months":
+      return shiftCalendarMonth(date, amount);
+    case "days": {
+      const next = new Date(date.getTime());
+      next.setDate(next.getDate() + amount);
+      return next;
+    }
+  }
+}
+
+export function formatLocalDate(date: Date): string {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+export function toDatetimeLocal(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) {
+    throw new Error("Date format is not correct.");
+  }
+  return `${formatLocalDate(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+export function validateTodayOrFuture(userInput: string, maxYearsAhead = 3) {
   if (!userInput) return;
 
-  const inputDate = new Date(userInput);
+  const inputDate = parseInputDate(userInput);
   if (Number.isNaN(inputDate.getTime())) {
     throw new Error("Date format is not correct.");
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const todayStart = startOfDay(new Date());
+  const inputStart = startOfDay(inputDate);
 
-  const startOfInputDay = new Date(inputDate);
-  startOfInputDay.setHours(0, 0, 0, 0);
-
-  if (startOfInputDay < today) {
+  if (inputStart < todayStart) {
     throw new Error("Dates in the past are not allowed");
   }
 
-  if (startOfInputDay.getTime() > today.getTime() + 100000000000) {
-    throw new Error("Remain in range of 3 years");
+  const maxAllowedStart = startOfDay(shiftDate(todayStart, maxYearsAhead, "years"));
+  if (inputStart > maxAllowedStart) {
+    throw new Error(`Remain in range of ${maxYearsAhead} years`);
   }
 }
 
