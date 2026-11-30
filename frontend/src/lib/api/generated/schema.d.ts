@@ -174,6 +174,7 @@ export interface paths {
                     limit?: number;
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
+                    city?: string;
                 };
                 header?: never;
                 path?: never;
@@ -204,6 +205,7 @@ export interface paths {
                                 ownerId: string;
                                 createdAt: string;
                                 updatedAt: string;
+                                city: string;
                             }[];
                             total: number;
                             page: number;
@@ -231,7 +233,7 @@ export interface paths {
                         description: string;
                         /** @example 50 */
                         maxParticipants?: number;
-                        /** @example Bergmannstr. 10, 10961 Berlin */
+                        /** @example Bergmannstr. 10 */
                         address: string;
                         /** @example telegram: @jazz_organizer */
                         contactInfo?: string;
@@ -251,6 +253,8 @@ export interface paths {
                          * @enum {string}
                          */
                         category: "jam" | "word" | "theater" | "standup" | "dance" | "another";
+                        /** @example Berlin */
+                        city: string;
                     };
                 };
             };
@@ -277,6 +281,7 @@ export interface paths {
                             ownerId: string;
                             createdAt: string;
                             updatedAt: string;
+                            city: string;
                         };
                     };
                 };
@@ -302,6 +307,7 @@ export interface paths {
                     limit?: number;
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
+                    city?: string;
                 };
                 header?: never;
                 path?: never;
@@ -332,6 +338,7 @@ export interface paths {
                                 ownerId: string;
                                 createdAt: string;
                                 updatedAt: string;
+                                city: string;
                             }[];
                             total: number;
                             page: number;
@@ -388,6 +395,7 @@ export interface paths {
                             ownerId: string;
                             createdAt: string;
                             updatedAt: string;
+                            city: string;
                         }[];
                     };
                 };
@@ -556,6 +564,7 @@ export interface paths {
                     limit?: number;
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
+                    city?: string;
                 };
                 header?: never;
                 path: {
@@ -588,6 +597,7 @@ export interface paths {
                                 ownerId: string;
                                 createdAt: string;
                                 updatedAt: string;
+                                city: string;
                             }[];
                             total: number;
                             page: number;
@@ -646,6 +656,7 @@ export interface paths {
                             ownerId: string;
                             createdAt: string;
                             updatedAt: string;
+                            city: string;
                         };
                     };
                 };
@@ -695,7 +706,7 @@ export interface paths {
                         description?: string;
                         /** @example 50 */
                         maxParticipants?: number;
-                        /** @example Bergmannstr. 10, 10961 Berlin */
+                        /** @example Bergmannstr. 10 */
                         address?: string;
                         /** @example telegram: @jazz_organizer */
                         contactInfo?: string;
@@ -715,6 +726,8 @@ export interface paths {
                          * @enum {string}
                          */
                         category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
+                        /** @example Berlin */
+                        city?: string;
                     };
                 };
             };
@@ -741,11 +754,45 @@ export interface paths {
                             ownerId: string;
                             createdAt: string;
                             updatedAt: string;
+                            city: string;
                         };
                     };
                 };
             };
         };
+        trace?: never;
+    };
+    "/events/all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/events/{eventId}/membership": {
