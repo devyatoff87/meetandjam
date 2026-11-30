@@ -34,9 +34,16 @@ const maxParticipantsSchema = z
 const addressSchema = z
   .string({ message: "Address is required" })
   .trim()
-  .min(8, { message: "Address must be at least 8 characters" })
-  .max(255, { message: "Address must not exceed 255 characters" })
-  .meta({ example: "Bergmannstr. 10, 10961 Berlin" });
+  .min(4, { message: "Address must be at least 4 characters" })
+  .max(64, { message: "Address must not exceed 64 characters" })
+  .meta({ example: "Bergmannstr. 10" });
+
+const citySchema = z
+  .string({ message: "City is required" })
+  .trim()
+  .min(2, { message: "City must be at least 2 characters" })
+  .max(64, { message: "City must not exceed 64 characters" })
+  .meta({ example: "Berlin" });
 
 const contactInfoSchema = z
   .string()
@@ -92,6 +99,7 @@ export const allEventsSchema = z.object({
     .meta({ example: 10 }),
   search: z.string().optional().default("").meta({ example: "jazz" }),
   category: categorySchema.optional(),
+  city: citySchema.optional(),
 });
 
 // ===== BODY SCHEMAS =====
@@ -107,6 +115,7 @@ export const createEventSchema = z.object({
   isDonationBased: isDonationBasedSchema.optional(),
   donationInfo: donationInfoSchema,
   category: categorySchema,
+  city: citySchema,
 });
 
 export const updateEventSchema = z.object({
@@ -120,6 +129,7 @@ export const updateEventSchema = z.object({
   isDonationBased: isDonationBasedSchema.optional(),
   donationInfo: donationInfoSchema,
   category: categorySchema.optional(),
+  city: citySchema.optional(),
 });
 
 export const joinEventSchema = z.object({
@@ -160,6 +170,7 @@ export const eventsListResponseSchema = z.object({
   page: z.number(),
   limit: z.number(),
   totalPages: z.number(),
+  city: z.string(),
 });
 
 export const participantResponseSchema = z.object({

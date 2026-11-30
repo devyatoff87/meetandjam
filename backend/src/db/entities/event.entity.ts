@@ -40,9 +40,6 @@ export class Event {
   @Column({ type: "text", nullable: true })
   donationInfo?: string;
 
-  @Column({ type: "varchar", length: 255 })
-  address!: string;
-
   @Column({ type: "timestamptz" })
   startsAt!: Date;
 
@@ -74,4 +71,10 @@ export class Event {
 
   @Column({ type: "uuid", nullable: true })
   categoryId?: string;
+
+  @Column({ type: "varchar", length: 64 })
+  city!: string;
+
+  @Column({ type: "varchar", length: 64 })
+  address!: string;
 }
