@@ -78,6 +78,7 @@ export class EventsService {
       ownerId: event.ownerId,
       createdAt: event.createdAt.toISOString(),
       updatedAt: event.updatedAt.toISOString(),
+      city: event.city,
     };
   }
 

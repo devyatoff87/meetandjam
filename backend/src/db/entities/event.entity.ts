@@ -26,19 +26,19 @@ export class Event {
   description!: string;
 
   @Column({ type: "int", nullable: true })
-  maxParticipants?: number;
+  maxParticipants!: number | null;
 
   @Column({ type: "text", nullable: true })
-  contactInfo?: string;
+  contactInfo!: string | null;
 
   @Column({ type: "int", nullable: true })
-  entryPrice?: number;
+  entryPrice!: number | null;
 
   @Column({ type: "boolean", default: false, nullable: true })
-  isDonationBased?: boolean;
+  isDonationBased!: boolean | null;
 
   @Column({ type: "text", nullable: true })
-  donationInfo?: string;
+  donationInfo!: string | null;
 
   @Column({ type: "timestamptz" })
   startsAt!: Date;
@@ -70,7 +70,7 @@ export class Event {
   category!: Category;
 
   @Column({ type: "uuid", nullable: true })
-  categoryId?: string;
+  categoryId!: string | null;
 
   @Column({ type: "varchar", length: 64 })
   city!: string;

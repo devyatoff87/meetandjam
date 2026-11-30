@@ -15,4 +15,5 @@ export type EventResponse = {
   ownerId: string;
   createdAt: string;
   updatedAt: string;
+  city: string;
 };

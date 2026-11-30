@@ -2,6 +2,7 @@ import { AppDataSource } from "../db/data-source";
 import { Event } from "../db/entities/event.entity";
 import { Category } from "../db/entities/category.entity";
 import { mockEvents } from "./mock/events";
+import { DeepPartial } from "typeorm";
 
 import { User } from "../db/entities/user.entity";
 
@@ -41,13 +42,11 @@ export async function seedEvents() {
     const categoryId = categoryMap.get(eventData.categorySlug);
 
     if (!categoryId) {
-      console.warn(
-        `Category "${eventData.categorySlug}" not found. Skipping.`,
-      );
+      console.warn(`Category "${eventData.categorySlug}" not found. Skipping.`);
       continue;
     }
 
-    await eventRepository.save({
+    const payload: DeepPartial<Event> = {
       title: eventData.title,
       description: eventData.description,
       maxParticipants: eventData.maxParticipants,
@@ -56,10 +55,13 @@ export async function seedEvents() {
       isDonationBased: eventData.isDonationBased,
       donationInfo: eventData.donationInfo,
       address: eventData.address,
+      city: eventData.city,
       startsAt: new Date(eventData.startsAt),
       categoryId,
-      ownerId: owner.id, // ✅ реальный ownerId
-    });
+      ownerId: owner.id,
+    };
+
+    await eventRepository.save(payload);
 
     count++;
   }

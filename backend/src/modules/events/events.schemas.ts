@@ -162,6 +162,7 @@ export const eventResponseSchema = z.object({
   ownerId: z.string(),
   createdAt: z.string(),
   updatedAt: z.string(),
+  city: z.string(),
 });
 
 export const eventsListResponseSchema = z.object({
@@ -170,7 +171,6 @@ export const eventsListResponseSchema = z.object({
   page: z.number(),
   limit: z.number(),
   totalPages: z.number(),
-  city: z.string(),
 });
 
 export const participantResponseSchema = z.object({
