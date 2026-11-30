@@ -116,8 +116,9 @@ export class EventsService {
     page: number;
     search?: string;
     category?: CategorySlug;
+    city?: string;
   }) {
-    const { limit, page, search = "", category } = options;
+    const { limit, page, search = "", category, city } = options;
     const skip = (page - 1) * limit;
 
     const query = this.eventRepository
@@ -130,9 +131,13 @@ export class EventsService {
 
     if (search) {
       query.andWhere(
-        "event.title ILIKE :search OR event.description ILIKE :search OR event.address ILIKE :search",
+        "(event.title ILIKE :search OR event.description ILIKE :search OR event.address ILIKE :search)",
         { search: `%${search}%` },
       );
+    }
+
+    if (city) {
+      query.andWhere("event.city ILIKE :city", { city: `%${city}%` });
     }
 
     const [events, total] = await query
@@ -145,6 +150,7 @@ export class EventsService {
       events: events.map((e) => this.toResponse(e)),
       total,
       page,
+      city,
       limit,
       totalPages: Math.ceil(total / limit),
     };
