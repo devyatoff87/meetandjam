@@ -17,7 +17,7 @@ export const AppDataSource = new DataSource({
   connectTimeoutMS: 5000,
 
   synchronize: false,
-  logging: true,
+  logging: false,
   entities: [User, Event, EventParticipant, Tag, Category],
   migrations: ["src/db/migrations/**/*.ts"],
 });
