@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { formatLocalDate, shiftDate, toDatetimeLocal, validateTodayOrFuture } from "@/lib/utils";
+import { formatLocalDate, shiftDate, validateTodayOrFuture } from "@/lib/utils";
 
 export default function EventsFilter() {
   const params = useSearchParams();
@@ -18,8 +18,8 @@ export default function EventsFilter() {
 
   const [search, setSearch] = useState(params.get("search") || "");
   const [city, setCity] = useState(params.get("city") || "");
-  const [dateFrom, setDateFrom] = useState(params.get("date-from") || defaultFrom);
-  const [dateTo, setDateTo] = useState(params.get("date-to") || defaultTo);
+  const [dateFrom, setDateFrom] = useState(params.get("dateFrom") || defaultFrom);
+  const [dateTo, setDateTo] = useState(params.get("dateTo") || defaultTo);
   const [category, setCategory] = useState(params.get("category") || "jam");
   const [error, setError] = useState({
     show: false,

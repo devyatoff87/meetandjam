@@ -8,6 +8,8 @@ type SearchParams = {
   category?: string;
   search?: string;
   city?: string;
+  dateFrom?: string;
+  dateTo?: string;
 };
 
 export default async function EventsPage({
@@ -24,6 +26,8 @@ export default async function EventsPage({
     category: params.category as EventCategory | undefined,
     search: params.search,
     city: params.city,
+    dateFrom: params.dateFrom,
+    dateTo: params.dateTo,
   });
 
   return (

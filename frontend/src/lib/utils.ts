@@ -118,6 +118,8 @@ export const queryParamsBuilder = (query: EventsQuery = {}) => {
   if (query.search) qs.set("search", query.search);
   if (query.category) qs.set("category", query.category);
   if (query.city) qs.set("city", query.city);
+  if (query.dateFrom) qs.set("dateFrom", query.dateFrom);
+  if (query.dateTo) qs.set("dateTo", query.dateTo);
 
   return qs.toString() ? `?${qs}` : "";
 };

@@ -175,6 +175,8 @@ export interface paths {
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
                     city?: string;
+                    dateFrom?: string;
+                    dateTo?: string;
                 };
                 header?: never;
                 path?: never;
@@ -308,6 +310,8 @@ export interface paths {
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
                     city?: string;
+                    dateFrom?: string;
+                    dateTo?: string;
                 };
                 header?: never;
                 path?: never;
@@ -565,6 +569,8 @@ export interface paths {
                     search?: string;
                     category?: "jam" | "word" | "theater" | "standup" | "dance" | "another";
                     city?: string;
+                    dateFrom?: string;
+                    dateTo?: string;
                 };
                 header?: never;
                 path: {
