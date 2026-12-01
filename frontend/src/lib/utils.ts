@@ -72,16 +72,31 @@ export function shiftDate(
   }
 }
 
-export function formatLocalDate(date: Date): string {
-  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
-}
+export function formatLocalDateWithOrder(
+  date: Date,
+  order: "YMD" | "DMY" | "MDY" = "YMD",
+  separator = "-",
+): string {
+  const yyyy = String(date.getFullYear());
+  const mm = pad2(date.getMonth() + 1);
+  const dd = pad2(date.getDate());
 
+  switch (order) {
+    case "DMY":
+      return [dd, mm, yyyy].join(separator);
+    case "MDY":
+      return [mm, dd, yyyy].join(separator);
+    case "YMD":
+    default:
+      return [yyyy, mm, dd].join(separator);
+  }
+}
 export function toDatetimeLocal(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) {
     throw new Error("Date format is not correct.");
   }
-  return `${formatLocalDate(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return `${formatLocalDateWithOrder(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 }
 
 export function validateTodayOrFuture(userInput: string, maxYearsAhead = 3) {
