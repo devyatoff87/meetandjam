@@ -8,7 +8,7 @@ import { EventFormValues } from "../event.schema";
 import { mockEventsSimple } from "./mocks";
 
 const { full } = mockEventsSimple;
-const { title, description, address, startsAt, category } = full;
+const { title, description, address, startsAt, category, city } = full;
 
 type RenderEventFormProps = {
   isPending?: boolean;
@@ -39,6 +39,8 @@ function renderEventForm({
         address: "",
         startsAt: "",
         category: "jam",
+        city: "",
+        note: "",
       },
     });
 
@@ -114,6 +116,7 @@ describe("Event form", () => {
     await user.type(screen.getByLabelText("Title"), title);
     await user.type(screen.getByLabelText("Description"), description);
     await user.type(screen.getByLabelText("Address"), address);
+    await user.type(screen.getByLabelText("City"), city);
     await user.selectOptions(screen.getByLabelText("Category"), category);
 
     fireEvent.change(screen.getByLabelText("Date and beginning time"), {

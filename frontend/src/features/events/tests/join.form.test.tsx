@@ -7,6 +7,7 @@ import useJoin from "../hooks/use.join.events";
 import useLeave from "../hooks/use.leave.events";
 import type { Event } from "../types";
 import type { Me } from "@/lib/api/types";
+import useParticipants from "../hooks/use.participants";
 
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(),
@@ -24,6 +25,8 @@ vi.mock("../hooks/use.leave.events", () => ({
   default: vi.fn(),
 }));
 
+vi.mock("../hooks/use.participants");
+
 const mockEvent: Event = {
   id: "event-123",
   title: "Friday Jazz Jam",
@@ -33,7 +36,7 @@ const mockEvent: Event = {
   entryPrice: null,
   isDonationBased: true,
   donationInfo: "Pay what you want at the door",
-  address: "Berlin Str. 10",
+  address: "Bergmannstr. 10",
   startsAt: "2026-12-10T20:00:00.000Z",
   category: "jam",
   ownerId: "owner-1",
@@ -59,7 +62,7 @@ const mockOwner: Me = {
 };
 
 type RenderJoinFormProps = {
-  me?: Me | undefined;
+  me?: Me | null;
   isJoined?: boolean;
   isLoading?: boolean;
   isError?: boolean;
@@ -68,7 +71,7 @@ type RenderJoinFormProps = {
 };
 
 function renderJoinForm({
-  me = mockUser,
+  me = mockUser || null,
   isJoined = false,
   isLoading = false,
   isError = false,
@@ -78,7 +81,7 @@ function renderJoinForm({
   const push = vi.fn();
   const joinMutate = vi.fn();
   const leaveMutate = vi.fn();
-
+  console.log(me);
   vi.mocked(useRouter).mockReturnValue({ push } as unknown as ReturnType<typeof useRouter>);
 
   vi.mocked(useMembership).mockReturnValue({
@@ -97,7 +100,20 @@ function renderJoinForm({
     isPending: isLeavePending,
   } as unknown as ReturnType<typeof useLeave>);
 
-  const view = render(<JoinForm event={mockEvent} me={me} />);
+  vi.mocked(useParticipants).mockReturnValue({
+    data: [
+      {
+        id: "123",
+        name: "Abc",
+        email: "abc@cc.de",
+        joinedAt: "2024-11-12",
+        note: "Some note",
+      },
+    ],
+    isLoading: false,
+  } as any);
+
+  const view = render(<JoinForm event={mockEvent} me={me!} />);
 
   return { ...view, push, joinMutate, leaveMutate };
 }
@@ -109,9 +125,10 @@ describe("JoinForm", () => {
 
   it("redirects guest user to /login on click", async () => {
     const user = userEvent.setup();
-    const { push, joinMutate, leaveMutate } = renderJoinForm({ me: undefined });
-
-    await user.click(screen.getByRole("button", { name: /join event/i }));
+    const { push, joinMutate, leaveMutate } = renderJoinForm({ me: null });
+    const button = screen.getByText(/Join event/i);
+    console.log(button);
+    await user.click(button);
 
     expect(push).toHaveBeenCalledWith("/login");
     expect(joinMutate).not.toHaveBeenCalled();
@@ -125,7 +142,7 @@ describe("JoinForm", () => {
   });
 
   it("renders disabled loading button while membership is loading", () => {
-    renderJoinForm({ isLoading: true });
+    renderJoinForm({ isLoading: true, me: mockUser });
 
     expect(screen.getByRole("button", { name: /loading/i })).toBeDisabled();
   });
@@ -158,18 +175,18 @@ describe("JoinForm", () => {
     await user.click(screen.getByRole("button", { name: /^join$/i }));
 
     expect(joinMutate).not.toHaveBeenCalled();
-    expect(screen.getByText(/between 2 and 60 characters/i)).toBeInTheDocument();
+    expect(screen.getByText(/between 2 and 64 characters/i)).toBeInTheDocument();
   });
 
-  it("blocks join and shows error when note is longer than 60 characters", async () => {
+  it("blocks join and shows error when note is longer than 64 characters", async () => {
     const user = userEvent.setup();
     const { joinMutate } = renderJoinForm({ isJoined: false });
 
-    await user.type(screen.getByRole("textbox"), "a".repeat(61));
+    await user.type(screen.getByRole("textbox"), "a".repeat(65));
     await user.click(screen.getByRole("button", { name: /^join$/i }));
 
     expect(joinMutate).not.toHaveBeenCalled();
-    expect(screen.getByText(/between 2 and 60 characters/i)).toBeInTheDocument();
+    expect(screen.getByText(/between 2 and 64 characters/i)).toBeInTheDocument();
   });
 
   it("calls join mutation with trimmed note, resets input and shows success message", async () => {

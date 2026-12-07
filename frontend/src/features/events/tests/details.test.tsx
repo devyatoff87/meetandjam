@@ -7,11 +7,13 @@ import { useDeleteEvent } from "../hooks/use.delete.event";
 import { mockEventDetails } from "./mocks";
 import useMembership from "../hooks/use.membership.event";
 import useJoin from "../hooks/use.join.events";
+import useParticipants from "../hooks/use.participants";
 
 vi.mock("@/features/auth/hooks/use-me");
 vi.mock("../hooks/use.delete.event");
 vi.mock("../hooks/use.membership.event");
 vi.mock("../hooks/use.join.events");
+vi.mock("../hooks/use.participants");
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({ push: vi.fn() })),
 }));
@@ -27,6 +29,18 @@ function renderEventDetails(me: { id: string } | undefined) {
   } as any);
   vi.mocked(useMembership).mockReturnValue({ data: { isJoined: false }, isLoading: false } as any);
   vi.mocked(useJoin).mockReturnValue({ mutate: vi.fn(), isPending: false } as any);
+  vi.mocked(useParticipants).mockReturnValue({
+    data: [
+      {
+        id: "123",
+        name: "Abc",
+        email: "abc@cc.de",
+        joinedAt: "2024-11-12",
+        note: "Some note",
+      },
+    ],
+    isLoading: false,
+  } as any);
 
   render(<EventDetails event={event} />);
 }
@@ -40,7 +54,10 @@ describe("EventDetails", () => {
     renderEventDetails(undefined);
 
     expect(screen.getByText(event.title)).toBeInTheDocument();
-    expect(screen.getByText(event.address)).toBeInTheDocument();
+    const address = screen.getByText((content, element) => {
+      return element?.tagName.toLowerCase() === "p" && content.includes("Bergmannstr. 10");
+    });
+    expect(address).toBeInTheDocument();
     expect(screen.getByText(event.description)).toBeInTheDocument();
     expect(screen.getByText("jam")).toBeInTheDocument();
     expect(screen.getByText(/2026/)).toBeInTheDocument();
