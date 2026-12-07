@@ -11,6 +11,7 @@ export const mockEventsSimple = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   noTitle: {
     title: "",
@@ -18,6 +19,7 @@ export const mockEventsSimple = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   noDescription: {
     title: "Jazz evening in the center",
@@ -25,6 +27,7 @@ export const mockEventsSimple = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   noAddress: {
     title: "Jazz evening in the center",
@@ -32,6 +35,7 @@ export const mockEventsSimple = {
     address: "",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   noDate: {
     title: "Jazz evening in the center",
@@ -39,6 +43,15 @@ export const mockEventsSimple = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "",
     category: "jam",
+    city: "Berlin",
+  },
+  noCity: {
+    title: "Jazz evening in the center",
+    description: "Live jazz with local musicians. Cozy atmosphere.",
+    address: "Bergmannstr. 10, 10961 Berlin",
+    startsAt: "",
+    category: "jam",
+    city: "Berlin",
   },
 } satisfies Record<string, EventInput>;
 
@@ -49,6 +62,7 @@ export const mockEventsDumb = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   titleToLong: {
     title:
@@ -57,6 +71,7 @@ export const mockEventsDumb = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   descriptionToShort: {
     title: "Jazz evening in the center",
@@ -64,6 +79,7 @@ export const mockEventsDumb = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   descriptionToLong: {
     title: "Jazz evening in the center",
@@ -72,6 +88,7 @@ export const mockEventsDumb = {
     address: "Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
 
   addressToShort: {
@@ -80,6 +97,7 @@ export const mockEventsDumb = {
     address: "Bergma",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
   },
   addressToLong: {
     title: "Jazz evening in the center",
@@ -88,6 +106,23 @@ export const mockEventsDumb = {
       "Bergma Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin Bergma Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin Bergmannstr. 10, 10961 Berlin",
     startsAt: "2026-09-20T19:00",
     category: "jam",
+    city: "Berlin",
+  },
+  cityToLong: {
+    title: "Jazz evening in the center",
+    description: "Live jazz with local musicians. Cozy atmosphere.",
+    address: "Bergmannstr. 10, 10961 Berlin",
+    startsAt: "2026-09-20T19:00",
+    category: "jam",
+    city: "BerlinnnnnnnnnnnnnnnnnnnnnnnnnBerlinnnnnnnnnnnnnnnnnnnnnnnnnBerlinnnnnnnnnnnnnnnnnnnnnnnnn",
+  },
+  cityToShort: {
+    title: "Jazz evening in the center",
+    description: "Live jazz with local musicians. Cozy atmosphere.",
+    address: "Bergmannstr. 10, 10961 Berlin",
+    startsAt: "2026-09-20T19:00",
+    category: "jam",
+    city: "A",
   },
 } satisfies Record<string, EventInput>;
 
@@ -99,6 +134,7 @@ export const mockEventDetails: Event = {
   address: "Bergmannstr. 10, 10961 Berlin",
   startsAt: "2026-09-20T19:00:00.000Z",
   category: "jam",
+  city: "Berlin",
   maxParticipants: 20,
   contactInfo: "tg: @jazz_lover",
   entryPrice: 15,

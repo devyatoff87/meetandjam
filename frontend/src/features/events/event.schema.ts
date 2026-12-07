@@ -11,6 +11,7 @@ export const eventSchema = z.object({
   entryPrice: z.number().max(255).optional(),
   isDonationBased: z.boolean().optional(),
   donationInfo: z.string().optional(),
+  city: z.string().max(64),
 });
 
 export type EventFormValues = z.infer<typeof eventSchema>;
