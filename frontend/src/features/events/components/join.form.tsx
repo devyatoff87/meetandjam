@@ -45,7 +45,7 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
     if (!isJoined) {
       const trimmedNote = note.trim();
       if (trimmedNote.length < 2 || trimmedNote.length > 64) {
-        setMessage("Note must be between 2 and 60 characters");
+        setMessage("Note must be between 2 and 64 characters");
         setError(true);
         return;
       }
@@ -131,7 +131,7 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
           />
         </fieldset>
       )}
-      <Button type="submit" disabled={note === "" && !isJoined}>
+      <Button role="button" type="submit" disabled={note === "" && !isJoined}>
         {isJoined !== undefined && !isJoined ? "Join" : "Leave"}
       </Button>
 

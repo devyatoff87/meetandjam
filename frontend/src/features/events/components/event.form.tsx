@@ -44,6 +44,12 @@ export function EventForm({ form, submitLabel, pendingLabel, cancelFn }: EventFo
       </Field>
 
       <Field>
+        <FieldLabel htmlFor="city">City</FieldLabel>
+        <Input id="city" {...register("city")} />
+        <FieldError errors={[errors.city]} />
+      </Field>
+
+      <Field>
         <FieldLabel htmlFor="startsAt">Date and beginning time</FieldLabel>
         <Input id="startsAt" type="datetime-local" {...register("startsAt")} />
         <FieldError errors={[errors.startsAt]} />
