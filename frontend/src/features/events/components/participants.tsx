@@ -1,13 +1,33 @@
+import useMembership from "../hooks/use.membership.event";
 import useParticipants from "../hooks/use.participants";
+import { Event } from "../types";
 
-export function ParticipantList({
-  eventId,
-  isYourEvent,
-}: {
-  eventId: string;
-  isYourEvent: boolean;
-}) {
-  const { data: participants, isFetching, isError } = useParticipants(eventId);
+export function ParticipantList({ event, isYourEvent }: { event: Event; isYourEvent: boolean }) {
+  const { data: participants, isFetching, isError } = useParticipants(event.id);
+
+  const { data: membership } = useMembership(event.id);
+
+  const participantsLength = participants?.length ?? 0;
+  const isLimitReached =
+    event.maxParticipants !== null && participantsLength >= event.maxParticipants;
+
+  const canLeave = Boolean(membership?.isJoined);
+
+  if (isLimitReached && !canLeave) {
+    return (
+      <h2 className="text-2xl font-bold">
+        Unfortunately the limit of participation on this event is reached
+      </h2>
+    );
+  }
+
+  if (isLimitReached && !canLeave) {
+    return (
+      <h2 className="text-2xl font-bold">
+        Unfortunately the limit of participation on this event is reached
+      </h2>
+    );
+  }
 
   if (isFetching) {
     return <div>Loading...</div>;
@@ -19,14 +39,19 @@ export function ParticipantList({
 
   return (
     <div>
+      <h2 className="text-2xl font-bold">Event participants: {participantsLength}</h2>
+
       {participants && participants.length < 1 && !isYourEvent && (
-        <div>This events has no participants yet. Feel free to join!</div>
+        <div className="mt-2">This events has no participants yet. Feel free to join!</div>
       )}
+
       {participants?.map((p) => {
         return (
-          <div key={p.id}>
-            {p.name}: {p.note}
-          </div>
+          <ul className="mt-2">
+            <li key={p.id}>
+              {p.name}: {p.note}
+            </li>
+          </ul>
         );
       })}
     </div>

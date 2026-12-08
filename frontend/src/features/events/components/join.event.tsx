@@ -23,22 +23,6 @@ export function JoinEvent(props: JoinProps) {
 
   const canLeave = Boolean(membership?.isJoined);
 
-  const renderParticipationForm = () => {
-    if (isLimitReached && !canLeave) {
-      return (
-        <h2 className="text-2xl font-bold">
-          Unfortunately the limit of participation on this event is reached
-        </h2>
-      );
-    }
-    return (
-      <div>
-        <h2 className="mb-1 text-2xl font-bold">Join event as participant</h2>
-        <JoinForm event={event} me={me} />
-      </div>
-    );
-  };
-
   if (isMeLoading) {
     return null;
   }
@@ -47,11 +31,12 @@ export function JoinEvent(props: JoinProps) {
     <div>
       <div className="mt-4 flex flex-col gap-5 md:flex-row">
         <div className="w-full sm:w-[50%]">
-          <h2 className="text-2xl font-bold">Event participants: {participantsLength}</h2>
-          <ParticipantList isYourEvent={isYourEvent} eventId={event.id} />
+          <ParticipantList isYourEvent={isYourEvent} event={event} />
         </div>
         <div className="w-full sm:w-[50%]">
-          <div className="border-gray-100">{!isYourEvent && renderParticipationForm()}</div>
+          <div className="border-gray-100">
+            {!isYourEvent && <JoinForm event={event} me={me} />}
+          </div>
         </div>
       </div>
     </div>

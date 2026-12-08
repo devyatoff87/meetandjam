@@ -105,39 +105,42 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
   }
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        handleSubmit();
-      }}
-    >
-      {!isJoined && (
-        <fieldset>
-          <label className="mb-1 block" htmlFor="note">
-            Your role or props you'll bring with:
-          </label>
-          <input
-            className={cn(
-              "block w-100 rounded-sm border border-gray-200 p-1",
-              error && "border-red-500",
-            )}
-            value={note}
-            type="text"
-            name="note"
-            placeholder="guitarist / brushes / microphone / nothing..."
-            onChange={(e) => {
-              setNote(e.target.value);
-            }}
-          />
-        </fieldset>
-      )}
-      <Button role="button" type="submit" disabled={note === "" && !isJoined}>
-        {isJoined !== undefined && !isJoined ? "Join" : "Leave"}
-      </Button>
+    <div>
+      <h2 className="text-2xl font-bold">Join event as participant</h2>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
+      >
+        {!isJoined && (
+          <fieldset className="mt-2">
+            <label className="mb-1 block" htmlFor="note">
+              Your role or props you'll bring with:
+            </label>
+            <input
+              className={cn(
+                "block w-100 rounded-sm border border-gray-200 p-1",
+                error && "border-red-500",
+              )}
+              value={note}
+              type="text"
+              name="note"
+              placeholder="guitarist / brushes / microphone / nothing..."
+              onChange={(e) => {
+                setNote(e.target.value);
+              }}
+            />
+          </fieldset>
+        )}
+        <Button className="mt-3" role="button" type="submit" disabled={note === "" && !isJoined}>
+          {isJoined !== undefined && !isJoined ? "Join" : "Leave"}
+        </Button>
 
-      <div className={cn("mt-2", error ? "text-red-500" : "text-green-500")}>
-        {message && message}
-      </div>
-    </form>
+        <div className={cn("mt-2", error ? "text-red-500" : "text-green-500")}>
+          {message && message}
+        </div>
+      </form>
+    </div>
   );
 }
