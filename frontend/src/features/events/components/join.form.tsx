@@ -118,7 +118,7 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
           </label>
           <input
             className={cn(
-              "mb-4 block w-100 rounded-sm border border-gray-200 p-1",
+              "block w-100 rounded-sm border border-gray-200 p-1",
               error && "border-red-500",
             )}
             value={note}

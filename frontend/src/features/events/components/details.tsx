@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";
+import { Check, Trash } from "lucide-react";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
@@ -16,20 +17,23 @@ export function EventDetails({ event }: { event: Event }) {
   const { data: me, isLoading: isMeLoading } = useMe();
   const mutation = useDeleteEvent();
   const isYourEvent = me?.id === event.ownerId;
-
   const renderYourEventButtons = () => {
     return (
-      <div className="flex gap-12">
-        <Button asChild>
-          <Link href={`/events/update/${event.id}`}>Update</Link>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button size={"lg"} className="w-full sm:w-[200px]" asChild>
+          <Link href={`/events/update/${event.id}`}>
+            Update <Check />
+          </Link>
         </Button>
         <Button
+          size={"lg"}
+          className="w-full sm:w-[200px]"
           disabled={mutation.isPending}
           onClick={() => {
             mutation.mutate(event.id);
           }}
         >
-          {mutation.isPending ? "Deleting..." : "Delete"}
+          {mutation.isPending ? "Deleting..." : "Delete"} <Trash />
         </Button>
       </div>
     );
