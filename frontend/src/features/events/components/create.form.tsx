@@ -20,6 +20,7 @@ export function CreateEventForm() {
       address: "",
       startsAt: "",
       category: "jam",
+      city: "",
     },
   });
 

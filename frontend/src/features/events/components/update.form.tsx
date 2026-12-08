@@ -25,6 +25,7 @@ export function UpdateEventForm({ event }: { event: Event }) {
       address: event.address,
       startsAt: toDatetimeLocal(event.startsAt),
       category: event.category ?? undefined,
+      city: event.city,
     },
   });
 
