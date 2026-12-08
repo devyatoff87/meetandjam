@@ -13,9 +13,9 @@ import { JoinEvent } from "./join.event";
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
 export function EventDetails({ event }: { event: Event }) {
-  const { data: me } = useMe();
-  const isYourEvent = me?.id === event.ownerId;
+  const { data: me, isLoading: isMeLoading } = useMe();
   const mutation = useDeleteEvent();
+  const isYourEvent = me?.id === event.ownerId;
 
   const renderYourEventButtons = () => {
     return (
@@ -83,7 +83,7 @@ export function EventDetails({ event }: { event: Event }) {
       )}
       <Separator />
       {isYourEvent && renderYourEventButtons()}
-      {<JoinEvent isYourEvent={isYourEvent} me={me} event={event} />}
+      {<JoinEvent event={event} isYourEvent={isYourEvent} me={me} isMeLoading={isMeLoading} />}
     </div>
   );
 }

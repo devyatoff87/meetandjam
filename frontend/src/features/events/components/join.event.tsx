@@ -1,29 +1,30 @@
-import { Me } from "../../../lib/api/types";
+import { Me } from "@/lib/api/types";
 import useMembership from "../hooks/use.membership.event";
 import useParticipants from "../hooks/use.participants";
 import { Event } from "../types";
 import JoinForm from "./join.form";
 import { ParticipantList } from "./participants";
 
-export function JoinEvent({
-  isYourEvent,
-  event,
-  me,
-}: {
+type JoinProps = {
   isYourEvent: boolean;
+  me: Me | undefined;
+  isMeLoading: boolean;
   event: Event;
-  me?: Me;
-}) {
+};
+
+export function JoinEvent(props: JoinProps) {
+  const { isYourEvent, me, isMeLoading, event } = props;
   const { data: participants } = useParticipants(event.id);
   const { data: membership } = useMembership(event.id);
 
   const participantsLength = participants?.length ?? 0;
   const isLimitReached =
     event.maxParticipants !== null && participantsLength >= event.maxParticipants;
+
   const canLeave = Boolean(membership?.isJoined);
 
   const renderParticipationForm = () => {
-    if (isLimitReached && !canLeave && !isYourEvent) {
+    if (isLimitReached && !canLeave) {
       return (
         <h2 className="text-2xl font-bold">
           Unfortunately the limit of participation on this event is reached
@@ -37,6 +38,10 @@ export function JoinEvent({
       </div>
     );
   };
+
+  if (isMeLoading) {
+    return null;
+  }
 
   return (
     <div>
