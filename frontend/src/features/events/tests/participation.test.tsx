@@ -7,6 +7,10 @@ vi.mock("../hooks/use.participants", () => ({
   default: vi.fn(),
 }));
 
+function isYourEvent(flag: boolean = false) {
+  return flag;
+}
+
 const eventId = "event-123";
 
 function mockState({
@@ -32,21 +36,21 @@ describe("ParticipantList", () => {
 
   it("shows loading state", () => {
     mockState({ isFetching: true });
-    render(<ParticipantList eventId={eventId} />);
+    render(<ParticipantList eventId={eventId} isYourEvent={isYourEvent()} />);
 
     expect(screen.getByText(/loading/i)).toBeInTheDocument();
   });
 
   it("shows error state", () => {
     mockState({ isError: true });
-    render(<ParticipantList eventId={eventId} />);
+    render(<ParticipantList eventId={eventId} isYourEvent={isYourEvent()} />);
 
     expect(screen.getByText(/some error occured/i)).toBeInTheDocument();
   });
 
   it("shows empty state when there are no participants", () => {
     mockState({ data: [] });
-    render(<ParticipantList eventId={eventId} />);
+    render(<ParticipantList eventId={eventId} isYourEvent={isYourEvent()} />);
 
     expect(screen.getByText(/this events has no participants yet/i)).toBeInTheDocument();
   });
@@ -57,9 +61,8 @@ describe("ParticipantList", () => {
       { id: "p2", name: "Bob", note: "Drums", email: "b@test.com", joinedAt: "" },
     ];
     mockState({ data: participants });
-    render(<ParticipantList eventId={eventId} />);
+    render(<ParticipantList eventId={eventId} isYourEvent={isYourEvent()} />);
 
-    // Проверяем, что оба участника отрендерены
     expect(screen.getByText(/Alice: Guitar/i)).toBeInTheDocument();
     expect(screen.getByText(/Bob: Drums/i)).toBeInTheDocument();
   });

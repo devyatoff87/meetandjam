@@ -12,7 +12,6 @@ export const mockEventsSimple = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   noTitle: {
     title: "",
@@ -21,7 +20,6 @@ export const mockEventsSimple = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   noDescription: {
     title: "Jazz evening in the center",
@@ -30,7 +28,6 @@ export const mockEventsSimple = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   noAddress: {
     title: "Jazz evening in the center",
@@ -39,7 +36,6 @@ export const mockEventsSimple = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   noDate: {
     title: "Jazz evening in the center",
@@ -48,7 +44,6 @@ export const mockEventsSimple = {
     startsAt: "",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   noCity: {
     title: "Jazz evening in the center",
@@ -57,7 +52,6 @@ export const mockEventsSimple = {
     startsAt: "",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
 } satisfies Record<string, EventInput>;
 
@@ -69,7 +63,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   titleToLong: {
     title:
@@ -79,7 +72,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   descriptionToShort: {
     title: "Jazz evening in the center",
@@ -88,7 +80,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   descriptionToLong: {
     title: "Jazz evening in the center",
@@ -98,7 +89,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
 
   addressToShort: {
@@ -108,7 +98,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   addressToLong: {
     title: "Jazz evening in the center",
@@ -118,7 +107,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "Berlin",
-    note: "Abc",
   },
   cityToLong: {
     title: "Jazz evening in the center",
@@ -127,7 +115,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "BerlinnnnnnnnnnnnnnnnnnnnnnnnnBerlinnnnnnnnnnnnnnnnnnnnnnnnnBerlinnnnnnnnnnnnnnnnnnnnnnnnn",
-    note: "Abc",
   },
   cityToShort: {
     title: "Jazz evening in the center",
@@ -136,7 +123,6 @@ export const mockEventsDumb = {
     startsAt: "2026-09-20T19:00",
     category: "jam",
     city: "A",
-    note: "Abc",
   },
 } satisfies Record<string, EventInput>;
 

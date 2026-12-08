@@ -12,10 +12,13 @@ import useParticipants from "../hooks/use.participants";
 vi.mock("@/features/auth/hooks/use-me");
 vi.mock("../hooks/use.delete.event");
 vi.mock("../hooks/use.membership.event");
-vi.mock("../hooks/use.join.events");
 vi.mock("../hooks/use.participants");
+vi.mock("../hooks/use.me");
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({ push: vi.fn() })),
+}));
+vi.mock("../components/join.event", () => ({
+  JoinEvent: () => <div data-testid="mock-join-event" />,
 }));
 
 const event = mockEventDetails;
@@ -28,7 +31,7 @@ function renderEventDetails(me: { id: string } | undefined) {
     isPending: false,
   } as any);
   vi.mocked(useMembership).mockReturnValue({ data: { isJoined: false }, isLoading: false } as any);
-  vi.mocked(useJoin).mockReturnValue({ mutate: vi.fn(), isPending: false } as any);
+
   vi.mocked(useParticipants).mockReturnValue({
     data: [
       {
