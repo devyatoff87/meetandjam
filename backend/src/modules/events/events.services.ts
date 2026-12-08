@@ -88,27 +88,30 @@ export class EventsService {
     const found = await this.categoryRepository.findOne({
       where: { slug: category },
     });
-
     if (!found) throw eventErrors.categoryNotFound;
 
-    const event = this.eventRepository.create({
-      ...rest,
-      categoryId: found.id,
-      ownerId,
+    return this.eventRepository.manager.transaction(async (manager) => {
+      const event = manager.create(Event, {
+        ...rest,
+        categoryId: found.id,
+        ownerId,
+      });
+      const saved = await manager.save(event);
+
+      await manager.save(EventParticipant, {
+        eventId: saved.id,
+        userId: ownerId,
+        note: "Organizer",
+      });
+
+      const full = await manager.findOne(Event, {
+        where: { id: saved.id },
+        relations: ["category"],
+      });
+      if (!full) throw eventErrors.eventNotFound;
+
+      return this.toResponse(full);
     });
-
-    const saved = await this.eventRepository.save(event);
-
-    const savedEvent = Array.isArray(saved) ? saved[0] : saved;
-
-    const full = await this.eventRepository.findOne({
-      where: { id: savedEvent.id },
-      relations: ["category"],
-    });
-
-    if (!full) throw eventErrors.eventNotFound;
-
-    return this.toResponse(full);
   }
 
   async findAll(options: {
