@@ -17,6 +17,14 @@ export function ParticipantList({
 
   const { data: membership } = useMembership(event.id);
 
+  if (isFetching) {
+    return <div>Loading...</div>;
+  }
+
+  if (isError) {
+    return <div>Some error occured by loading the participants</div>;
+  }
+
   const participantsLength = participants?.length ?? 0;
   const isLimitReached =
     event.maxParticipants !== null && participantsLength >= event.maxParticipants;
@@ -31,29 +39,10 @@ export function ParticipantList({
     );
   }
 
-  if (isLimitReached && !canLeave) {
-    return (
-      <h2 className="text-2xl font-bold">
-        Unfortunately the limit of participation on this event is reached
-      </h2>
-    );
-  }
-
-  if (isFetching) {
-    return <div>Loading...</div>;
-  }
-
-  if (isError) {
-    return <div>Some error occured by loading the participants</div>;
-  }
-
   return (
     <div>
       <h2 className="text-2xl font-bold">Event participants: {participantsLength}</h2>
 
-      {participants && participants.length < 1 && !isYourEvent && (
-        <div className="mt-1">This event has no participants yet. Feel free to join!</div>
-      )}
       <ul className="mt-1">
         {participants?.map((p) => {
           return (
