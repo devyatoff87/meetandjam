@@ -1,5 +1,4 @@
 "use client";
-
 import { Search, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { categories, filterNames } from "../constants";
@@ -8,46 +7,39 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { formatLocalDateWithOrder, shiftDate, validateTodayOrFuture } from "@/lib/utils";
-
 export default function EventsFilter() {
   const params = useSearchParams();
   const router = useRouter();
-
   const today = new Date();
   const defaultFrom = formatLocalDateWithOrder(today);
   const defaultTo = formatLocalDateWithOrder(shiftDate(today, 1, "months"));
-
   const [search, setSearch] = useState(params.get("search") || "");
   const [city, setCity] = useState(params.get("city") || "");
   const [dateFrom, setDateFrom] = useState(params.get("dateFrom") || defaultFrom);
   const [dateTo, setDateTo] = useState(params.get("dateTo") || defaultTo);
-  const [category, setCategory] = useState(params.get("category") || "jam" || null);
+  const [category, setCategory] = useState(params.get("category") || "all");
   const [error, setError] = useState({
     show: false,
     message: "",
   });
-
   function handleClearFilters() {
     setCity("");
-    setCategory("jam");
+    setCategory("all");
     setDateFrom(defaultFrom);
     setDateTo(defaultTo);
     setSearch("");
     setError({ show: false, message: "" });
     router.push("?");
   }
-
   function buildParams() {
     const nextParams = new URLSearchParams();
-
-    const entries: Record<string, string | null> = {
+    const entries: Record<string, string> = {
       [filterNames.search]: search.trim(),
       [filterNames.city]: city.trim(),
       [filterNames.dateFrom]: dateFrom,
       [filterNames.dateTo]: dateTo,
-      [filterNames.category]: category,
+      [filterNames.category]: category === "all" ? "" : category,
     };
-
     Object.entries(entries).forEach(([key, value]) => {
       if (value) {
         nextParams.set(key, value);
@@ -57,16 +49,10 @@ export default function EventsFilter() {
     });
     return nextParams;
   }
-
   function selectCatsHandle(e: React.ChangeEvent<HTMLSelectElement>) {
-    if (e.target.value === "all") {
-      setCategory(null);
-      return;
-    }
     setCategory(e.target.value);
   }
-
-  function submitHanlde(e: React.SubmitEvent<HTMLFormElement>): void {
+  function submitHanlde(e: React.FormEvent<HTMLFormElement>): void {
     e.preventDefault();
     try {
       const queryString = buildParams().toString();
@@ -81,7 +67,6 @@ export default function EventsFilter() {
       });
     }
   }
-
   return (
     <div className="mb-4">
       <form onSubmit={submitHanlde} className="mb-8 flex gap-4">
@@ -124,7 +109,7 @@ export default function EventsFilter() {
             type="date"
             name={filterNames.dateTo}
           />
-          {error && (
+          {error.show && (
             <FieldError
               errors={[
                 {
@@ -134,11 +119,11 @@ export default function EventsFilter() {
             />
           )}
         </Field>
-
         <Field className="max-w-40">
           <FieldLabel htmlFor="category">Category</FieldLabel>
           <select
             onChange={selectCatsHandle}
+            value={category}
             name={filterNames.category}
             className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
           >
@@ -159,10 +144,14 @@ export default function EventsFilter() {
           </Button>
           <Button
             type="button"
-            disabled={!search && !city && dateFrom == defaultFrom && dateTo == defaultTo}
-            onClick={(e) => {
-              handleClearFilters();
-            }}
+            disabled={
+              !search &&
+              !city &&
+              dateFrom === defaultFrom &&
+              dateTo === defaultTo &&
+              category === "all"
+            }
+            onClick={handleClearFilters}
             className="max-w-40"
           >
             <RotateCcw />
