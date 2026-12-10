@@ -31,7 +31,7 @@ export function JoinEvent(props: JoinProps) {
     <div>
       <div className="mt-4 flex flex-col gap-5 md:flex-row">
         <div className="w-full sm:w-[50%]">
-          <ParticipantList isYourEvent={isYourEvent} event={event} />
+          <ParticipantList isYourEvent={isYourEvent} me={me} event={event} />
         </div>
         <div className="w-full sm:w-[50%]">
           <div className="border-gray-100">

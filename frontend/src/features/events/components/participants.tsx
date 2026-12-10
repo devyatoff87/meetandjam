@@ -1,8 +1,18 @@
+import { Me } from "@/lib/api/types";
+import { cn } from "@/lib/utils";
 import useMembership from "../hooks/use.membership.event";
 import useParticipants from "../hooks/use.participants";
 import { Event } from "../types";
 
-export function ParticipantList({ event, isYourEvent }: { event: Event; isYourEvent: boolean }) {
+export function ParticipantList({
+  event,
+  isYourEvent,
+  me,
+}: {
+  event: Event;
+  isYourEvent: boolean;
+  me: Me | undefined;
+}) {
   const { data: participants, isFetching, isError } = useParticipants(event.id);
 
   const { data: membership } = useMembership(event.id);
@@ -42,18 +52,19 @@ export function ParticipantList({ event, isYourEvent }: { event: Event; isYourEv
       <h2 className="text-2xl font-bold">Event participants: {participantsLength}</h2>
 
       {participants && participants.length < 1 && !isYourEvent && (
-        <div className="mt-2">This events has no participants yet. Feel free to join!</div>
+        <div className="mt-1">This event has no participants yet. Feel free to join!</div>
       )}
-
-      {participants?.map((p) => {
-        return (
-          <ul className="mt-2">
-            <li key={p.id}>
-              {p.name}: {p.note}
+      <ul className="mt-1">
+        {participants?.map((p) => {
+          return (
+            <li className="list-circle list-inside list-disc py-1" key={p.id}>
+              <span className={cn(p.id === me?.id && "font-bold")}>
+                {p.name}: {p.note}
+              </span>
             </li>
-          </ul>
-        );
-      })}
+          );
+        })}
+      </ul>
     </div>
   );
 }
