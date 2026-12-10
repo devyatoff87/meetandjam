@@ -55,7 +55,7 @@ export function UpdateEventForm({ event }: { event: Event }) {
     <EventForm
       form={form}
       cancelFn={onCancel}
-      submitLabel="Update event"
+      submitLabel="Save event"
       pendingLabel="Updating..."
     />
   );

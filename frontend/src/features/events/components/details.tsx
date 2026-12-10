@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";
-import { Check, Trash } from "lucide-react";
+import { Edit, Trash } from "lucide-react";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
@@ -22,7 +22,7 @@ export function EventDetails({ event }: { event: Event }) {
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button size={"lg"} className="w-full sm:w-[200px]" asChild>
           <Link href={`/events/update/${event.id}`}>
-            Update <Check />
+            Update <Edit />
           </Link>
         </Button>
         <Button
