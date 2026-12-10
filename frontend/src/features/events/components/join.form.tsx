@@ -9,6 +9,7 @@ import { Me } from "@/lib/api/types";
 import { useEffect, useState } from "react";
 import useLeave from "../hooks/use.leave.events";
 import { cn } from "@/lib/utils";
+import { SquareArrowUpRightExit, SquareArrowUpRightEnter } from "lucide-react";
 
 type JoinButtonProps = {
   event: Event;
@@ -104,9 +105,25 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
     return <Button disabled>Error occurred</Button>;
   }
 
+  function renderJoinButtonContent() {
+    if (isJoined !== undefined && !isJoined) {
+      return (
+        <>
+          Join
+          <SquareArrowUpRightEnter />
+        </>
+      );
+    }
+    return (
+      <>
+        Leave <SquareArrowUpRightExit />
+      </>
+    );
+  }
+
   return (
     <div>
-      <h2 className="text-2xl font-bold">Join event as participant</h2>
+      <h2 className="text-2xl font-bold">{isJoined ? "Leave" : "Join"} event as participant</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -114,13 +131,13 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
         }}
       >
         {!isJoined && (
-          <fieldset className="mt-2">
+          <fieldset className="mt-1">
             <label className="mb-1 block" htmlFor="note">
               Your role or props you'll bring with:
             </label>
             <input
               className={cn(
-                "block w-100 rounded-sm border border-gray-200 p-1",
+                "block w-[100%] rounded-sm border border-gray-200 p-1",
                 error && "border-red-500",
               )}
               value={note}
@@ -133,8 +150,14 @@ export default function JoinForm({ event, me }: JoinButtonProps) {
             />
           </fieldset>
         )}
-        <Button className="mt-3" role="button" type="submit" disabled={note === "" && !isJoined}>
-          {isJoined !== undefined && !isJoined ? "Join" : "Leave"}
+        <Button
+          size={"lg"}
+          className="mt-3 w-full"
+          role="button"
+          type="submit"
+          disabled={note === "" && !isJoined}
+        >
+          {renderJoinButtonContent()}
         </Button>
 
         <div className={cn("mt-2", error ? "text-red-500" : "text-green-500")}>
