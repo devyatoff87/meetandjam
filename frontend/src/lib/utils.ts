@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { EventsQuery } from "./api/types";
+import { EventCategory, EventsQuery } from "./api/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -138,3 +138,36 @@ export const queryParamsBuilder = (query: EventsQuery = {}) => {
 
   return qs.toString() ? `?${qs}` : "";
 };
+
+type TitleParams = {
+  search?: string;
+  city?: string;
+  category?: EventCategory | string;
+  dateFrom?: string;
+  dateTo?: string;
+};
+
+export function getEventsTitle(params: TitleParams): string {
+  let title = "All events";
+  const filters: string[] = [];
+
+  if (params.search) filters.push(`search: "${params.search}"`);
+  if (params.city) filters.push(`in ${params.city}`);
+  if (params.category) filters.push(`category: ${params.category}`);
+
+  if (params.dateFrom && params.dateTo) {
+    filters.push(
+      `from ${formatLocalDateWithOrder(new Date(params.dateFrom), "DMY", ".")} until ${formatLocalDateWithOrder(new Date(params.dateTo), "DMY", ".")}`,
+    );
+  } else if (params.dateFrom) {
+    filters.push(`from ${formatLocalDateWithOrder(new Date(params.dateFrom), "DMY", ".")}`);
+  } else if (params.dateTo) {
+    filters.push(`until ${formatLocalDateWithOrder(new Date(params.dateTo), "DMY", ".")}`);
+  }
+
+  if (filters.length > 0) {
+    title = `Events (${filters.join(", ")})`;
+  }
+
+  return title;
+}
