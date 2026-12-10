@@ -14,3 +14,14 @@ export const filterNames = {
   dateTo: "dateTo",
   category: "category",
 } as const;
+
+export type FilterName = (typeof filterNames)[keyof typeof filterNames];
+export type CategoryId = string;
+
+export interface EventFilters {
+  [filterNames.search]: string;
+  [filterNames.city]: string;
+  [filterNames.dateFrom]: string;
+  [filterNames.dateTo]: string;
+  [filterNames.category]?: CategoryId | null;
+}

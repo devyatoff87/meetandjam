@@ -21,7 +21,7 @@ export default function EventsFilter() {
   const [city, setCity] = useState(params.get("city") || "");
   const [dateFrom, setDateFrom] = useState(params.get("dateFrom") || defaultFrom);
   const [dateTo, setDateTo] = useState(params.get("dateTo") || defaultTo);
-  const [category, setCategory] = useState(params.get("category") || "jam");
+  const [category, setCategory] = useState(params.get("category") || "jam" || null);
   const [error, setError] = useState({
     show: false,
     message: "",
@@ -40,7 +40,7 @@ export default function EventsFilter() {
   function buildParams() {
     const nextParams = new URLSearchParams();
 
-    const entries: Record<string, string> = {
+    const entries: Record<string, string | null> = {
       [filterNames.search]: search.trim(),
       [filterNames.city]: city.trim(),
       [filterNames.dateFrom]: dateFrom,
@@ -56,6 +56,14 @@ export default function EventsFilter() {
       }
     });
     return nextParams;
+  }
+
+  function selectCatsHandle(e: React.ChangeEvent<HTMLSelectElement>) {
+    if (e.target.value === "all") {
+      setCategory(null);
+      return;
+    }
+    setCategory(e.target.value);
   }
 
   function submitHanlde(e: React.SubmitEvent<HTMLFormElement>): void {
@@ -89,12 +97,12 @@ export default function EventsFilter() {
           />
         </Field>
         <Field className="max-w-40">
-          <FieldLabel htmlFor="city">city</FieldLabel>
+          <FieldLabel htmlFor="city">City</FieldLabel>
           <Input
             value={city}
             onChange={(e) => setCity(e.target.value)}
             maxLength={64}
-            placeholder="city"
+            placeholder="City"
             type="search"
             name={filterNames.city}
           />
@@ -130,7 +138,7 @@ export default function EventsFilter() {
         <Field className="max-w-40">
           <FieldLabel htmlFor="category">Category</FieldLabel>
           <select
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={selectCatsHandle}
             name={filterNames.category}
             className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
           >
@@ -139,6 +147,7 @@ export default function EventsFilter() {
                 {cat.label}
               </option>
             ))}
+            <option value="all">All events</option>
           </select>
           <FieldError />
         </Field>
@@ -161,11 +170,6 @@ export default function EventsFilter() {
           </Button>
         </Field>
       </form>
-      <h2 className="text-2xl">
-        Events in category <span className="font-bold">{category}</span> between{" "}
-        {formatLocalDateWithOrder(new Date(dateFrom), "DMY", ".")} and{" "}
-        {formatLocalDateWithOrder(new Date(dateTo), "DMY", ".")}
-      </h2>
     </div>
   );
 }
