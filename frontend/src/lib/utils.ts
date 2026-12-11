@@ -147,6 +147,10 @@ type TitleParams = {
   dateTo?: string;
 };
 
+const getDMYString = (dateString: string) => {
+  return formatLocalDateWithOrder(parseInputDate(dateString), "DMY", ".");
+};
+
 export function getEventsTitle(params: TitleParams): string {
   let title = "All events";
   const filters: string[] = [];
@@ -156,13 +160,11 @@ export function getEventsTitle(params: TitleParams): string {
   if (params.category) filters.push(`category: ${params.category}`);
 
   if (params.dateFrom && params.dateTo) {
-    filters.push(
-      `from ${formatLocalDateWithOrder(new Date(params.dateFrom), "DMY", ".")} until ${formatLocalDateWithOrder(new Date(params.dateTo), "DMY", ".")}`,
-    );
+    filters.push(`from ${getDMYString(params.dateFrom)} until ${getDMYString(params.dateTo)}`);
   } else if (params.dateFrom) {
-    filters.push(`from ${formatLocalDateWithOrder(new Date(params.dateFrom), "DMY", ".")}`);
+    filters.push(`from ${getDMYString(params.dateFrom)}`);
   } else if (params.dateTo) {
-    filters.push(`until ${formatLocalDateWithOrder(new Date(params.dateTo), "DMY", ".")}`);
+    filters.push(`until ${getDMYString(params.dateTo)}`);
   }
 
   if (filters.length > 0) {
