@@ -15,13 +15,11 @@ export const filterNames = {
   category: "category",
 } as const;
 
-export type FilterName = (typeof filterNames)[keyof typeof filterNames];
-export type CategoryId = string;
+const mainPath = "/events";
 
-export interface EventFilters {
-  [filterNames.search]: string;
-  [filterNames.city]: string;
-  [filterNames.dateFrom]: string;
-  [filterNames.dateTo]: string;
-  [filterNames.category]?: CategoryId | null;
-}
+export const mainNavItems = [
+  { label: "All events", path: `${mainPath}` },
+  { label: "Created", path: `${mainPath}/my` },
+  { label: "Joined", path: `${mainPath}/joined` },
+  { label: "Favourites", path: `${mainPath}/favourits` },
+] as const;
