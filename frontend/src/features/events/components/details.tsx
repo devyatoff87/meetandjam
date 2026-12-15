@@ -1,44 +1,19 @@
 "use client";
-
-import { Badge } from "@/components/ui/badge";
 import { Event } from "@/lib/api/types";
 import { useMe } from "@/features/auth/hooks/use-me";
-import Link from "next/link";
-import { useDeleteEvent } from "@/features/events/hooks/use.delete.event";
-import { Button } from "@/components/ui/button";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";
-import { Edit, Trash } from "lucide-react";
-import { BackButton } from "../../../components/shared/back.button";
+import { BackButton } from "@/components/shared/back.button";
+import { FavoriteButton } from "./favorite.button";
+import { MetaInfo } from "./meta.info";
+import { YourEventButtons } from "./your.event.buttons";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
 export function EventDetails({ event }: { event: Event }) {
   const { data: me, isLoading: isMeLoading } = useMe();
-  const mutation = useDeleteEvent();
   const isYourEvent = me?.id === event.ownerId;
-  const renderYourEventButtons = () => {
-    return (
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button size={"lg"} className="w-full sm:w-[200px]" asChild>
-          <Link href={`/events/update/${event.id}`}>
-            Update <Edit />
-          </Link>
-        </Button>
-        <Button
-          size={"lg"}
-          className="w-full sm:w-[200px]"
-          disabled={mutation.isPending}
-          onClick={() => {
-            mutation.mutate(event.id);
-          }}
-        >
-          {mutation.isPending ? "Deleting..." : "Delete"} <Trash />
-        </Button>
-      </div>
-    );
-  };
 
   return (
     <div className="space-y-6">
@@ -46,12 +21,14 @@ export function EventDetails({ event }: { event: Event }) {
         navVariant={isYourEvent ? "/events/my" : "/events/"}
         buttonLabel={isYourEvent ? "To your created events" : "To all events"}
       />
+      <div>
+        <div className="flex items-start justify-between">
+          <h1 className="text-3xl font-bold">{event.title}</h1>
+          <FavoriteButton eventId={event.id} />
+        </div>
 
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-bold">{event.title}</h1>
-        <div className="flex gap-2">
-          {isYourEvent && <Badge variant="secondary">Your event</Badge>}
-          {event.category && <Badge>{event.category}</Badge>}
+        <div className="mt-2 flex gap-2">
+          <MetaInfo event={event} isYourEvent={isYourEvent} />
         </div>
       </div>
 
@@ -92,7 +69,7 @@ export function EventDetails({ event }: { event: Event }) {
         </div>
       )}
       <Separator />
-      {isYourEvent && renderYourEventButtons()}
+      {isYourEvent && <YourEventButtons event={event} />}
       {<JoinEvent event={event} isYourEvent={isYourEvent} me={me} isMeLoading={isMeLoading} />}
     </div>
   );
