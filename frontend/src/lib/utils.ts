@@ -6,6 +6,30 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function convertToArray(value: unknown) {
+  let valueToLog: Array<unknown> = [];
+  if (Array.isArray(value)) {
+    valueToLog = value;
+  } else if (value instanceof Map || value instanceof URLSearchParams) {
+    valueToLog = Array.from(value.entries());
+  } else if (value instanceof Set) {
+    valueToLog = Array.from(value.values());
+  } else if (typeof value === "object" && value !== null) {
+    valueToLog = Object.entries(value);
+  } else valueToLog.push([value]);
+  return valueToLog;
+}
+
+export function logAnything(arr: Array<any>) {
+  arr.forEach(([k, v]: any) => {
+    if (!v) {
+      console.log(k);
+      return;
+    }
+    console.log(k + ": " + v);
+  });
+}
+
 type DateUnit = "years" | "months" | "days";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
