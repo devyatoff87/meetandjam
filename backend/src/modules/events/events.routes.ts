@@ -12,6 +12,8 @@ import { usersEventsRoute } from "./routes/users.events.route";
 import { participantsRoute } from "./routes/participants.route";
 import { membershipRoute } from "./routes/memership.route";
 import { deleteAllEventsRoute } from "./routes/delete.all.route";
+import { favoriteRoute } from "./routes/favorit.route";
+import { favoritesRoute } from "./routes/favourites.route";
 
 export const eventsRoutes: FastifyPluginAsync = async (app) => {
   app.register(createEventRoute);
@@ -30,4 +32,6 @@ export const eventsRoutes: FastifyPluginAsync = async (app) => {
   app.register(deleteEventRoute);
 
   app.register(membershipRoute);
+  app.register(favoriteRoute);
+  app.register(favoritesRoute);
 };

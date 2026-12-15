@@ -209,3 +209,6 @@ export const joinResponseSchema = z.object({
   userId: z.string(),
   joinedAt: z.string(),
 });
+
+export const favoriteResponseSchema = z.object({ isFavorite: z.boolean() });
+export const favoritesListResponseSchema = z.array(eventResponseSchema);
