@@ -109,3 +109,5 @@ commands
 frontend/.vitest/
 
 frontend/src/app/trials
+
+backend/src/modules/events/services
