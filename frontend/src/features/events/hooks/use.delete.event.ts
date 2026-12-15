@@ -18,7 +18,7 @@ export function useDeleteEvent() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["events"] });
       queryClient.invalidateQueries({ queryKey: ["my-events"] });
-      router.push("/events");
+      router.replace("/events/my");
     },
   });
 }

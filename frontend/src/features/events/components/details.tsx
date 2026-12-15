@@ -10,6 +10,7 @@ import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";
 import { Edit, Trash } from "lucide-react";
+import { BackButton } from "./back.button";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 
@@ -41,6 +42,11 @@ export function EventDetails({ event }: { event: Event }) {
 
   return (
     <div className="space-y-6">
+      <BackButton
+        navVariant={isYourEvent ? "/events/my" : "/events/"}
+        buttonLabel={isYourEvent ? "To your created events" : "To all events"}
+      />
+
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-3xl font-bold">{event.title}</h1>
         <div className="flex gap-2">
