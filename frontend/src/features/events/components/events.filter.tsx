@@ -1,6 +1,6 @@
 "use client";
 import { Search, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { categories, filterNames } from "../constants";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -10,11 +10,16 @@ import { formatLocalDateWithOrder, shiftDate, validateTodayOrFuture } from "@/li
 export default function EventsFilter() {
   const params = useSearchParams();
   const router = useRouter();
-  const today = new Date();
-  const defaultFrom = formatLocalDateWithOrder(today);
-  const defaultTo = formatLocalDateWithOrder(shiftDate(today, 1, "months"));
+  const [{ defaultFrom, defaultTo }] = useState(() => {
+    const now = new Date();
+    return {
+      defaultFrom: formatLocalDateWithOrder(now),
+      defaultTo: formatLocalDateWithOrder(shiftDate(now, 1, "months")),
+    };
+  });
   const [search, setSearch] = useState(params.get("search") || "");
   const [city, setCity] = useState(params.get("city") || "");
+
   const [dateFrom, setDateFrom] = useState(params.get("dateFrom") || defaultFrom);
   const [dateTo, setDateTo] = useState(params.get("dateTo") || defaultTo);
   const [category, setCategory] = useState(params.get("category") || "all");
@@ -22,17 +27,8 @@ export default function EventsFilter() {
     show: false,
     message: "",
   });
-  function handleClearFilters() {
-    setCity("");
-    setCategory("all");
-    setDateFrom(defaultFrom);
-    setDateTo(defaultTo);
-    setSearch("");
-    setError({ show: false, message: "" });
-    router.push("?");
-  }
-  function buildParams() {
-    const nextParams = new URLSearchParams();
+
+  function getEntries() {
     const entries: Record<string, string> = {
       [filterNames.search]: search.trim(),
       [filterNames.city]: city.trim(),
@@ -40,6 +36,12 @@ export default function EventsFilter() {
       [filterNames.dateTo]: dateTo,
       [filterNames.category]: category === "all" ? "" : category,
     };
+    return entries;
+  }
+
+  function buildParams() {
+    const nextParams = new URLSearchParams();
+    const entries = getEntries();
     Object.entries(entries).forEach(([key, value]) => {
       if (value) {
         nextParams.set(key, value);
@@ -49,15 +51,31 @@ export default function EventsFilter() {
     });
     return nextParams;
   }
-  function selectCatsHandle(e: React.ChangeEvent<HTMLSelectElement>) {
-    setCategory(e.target.value);
+
+  useEffect(() => {
+    setSearch(params.get(filterNames.search) || "");
+    setCity(params.get(filterNames.city) || "");
+    setDateFrom(params.get(filterNames.dateFrom) || defaultFrom);
+    setDateTo(params.get(filterNames.dateTo) || defaultTo);
+    setCategory(params.get(filterNames.category) || "all");
+  }, [params, defaultFrom, defaultTo]);
+
+  function handleClearFilters() {
+    setCity("");
+    setCategory("all");
+    setDateFrom(defaultFrom);
+    setDateTo(defaultTo);
+    setSearch("");
+    setError({ show: false, message: "" });
+    router.push("?");
   }
-  function submitHanlde(e: React.FormEvent<HTMLFormElement>): void {
+
+  function submitHandle(e: React.FormEvent<HTMLFormElement>): void {
     e.preventDefault();
     try {
-      const queryString = buildParams().toString();
       validateTodayOrFuture(dateFrom);
       validateTodayOrFuture(dateTo);
+      const queryString = buildParams().toString();
       router.push(queryString ? `?${queryString}` : "?");
       setError({ show: false, message: "" });
     } catch (error: any) {
@@ -69,7 +87,7 @@ export default function EventsFilter() {
   }
   return (
     <div className="mb-4">
-      <form onSubmit={submitHanlde} className="mb-8 flex gap-4">
+      <form onSubmit={submitHandle} className="mb-8 flex gap-4">
         <Field className="max-w-40">
           <FieldLabel htmlFor="search">Search</FieldLabel>
           <Input
@@ -122,7 +140,9 @@ export default function EventsFilter() {
         <Field className="max-w-40">
           <FieldLabel htmlFor="category">Category</FieldLabel>
           <select
-            onChange={selectCatsHandle}
+            onChange={(e) => {
+              setCategory(e.target.value);
+            }}
             value={category}
             name={filterNames.category}
             className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
