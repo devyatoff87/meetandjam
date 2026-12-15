@@ -8,6 +8,7 @@ import {
   checkAdminship,
   checkEventOwnership,
 } from "../../helpers/check.credentials";
+import { Favorite } from '../../db/entities/favorits.entity';
 
 const eventErrors = {
   eventNotFound: {
@@ -61,6 +62,7 @@ export class EventsService {
   private eventRepository = AppDataSource.getRepository(Event);
   private participantRepository = AppDataSource.getRepository(EventParticipant);
   private categoryRepository = AppDataSource.getRepository(Category);
+  private favoriteRepository = AppDataSource.getRepository(Favorite);
 
   private toResponse(event: Event): EventResponse {
     return {
@@ -364,5 +366,56 @@ export class EventsService {
       order: { joinedAt: "DESC" },
     });
     return participations.map((p) => this.toResponse(p.event));
+  }
+
+  async addFavorite(eventId: string, userId: string) {
+    const event = await this.eventRepository.findOne({
+      where: { id: eventId },
+      select: ["id"],
+    });
+
+    if (!event) throw eventErrors.eventNotFound;
+
+    const existing = await this.favoriteRepository.findOne({
+      where: { eventId, userId },
+    });
+
+    if (!existing) {
+      await this.favoriteRepository.save({ eventId, userId });
+    }
+
+    return { isFavorite: true };
+  }
+
+  async removeFavorite(eventId: string, userId: string) {
+    await this.favoriteRepository.delete({ eventId, userId });
+
+    return { isFavorite: false };
+  }
+
+  async getFavorite(eventId: string, userId: string) {
+    const event = await this.eventRepository.findOne({
+      where: { id: eventId },
+      select: ["id"],
+    });
+
+    if (!event) throw eventErrors.eventNotFound;
+
+    const existing = await this.favoriteRepository.findOne({
+      where: { eventId, userId },
+      select: ["id"],
+    });
+
+    return { isFavorite: Boolean(existing) };
+  }
+
+  async findFavorites(userId: string) {
+    const favorites = await this.favoriteRepository.find({
+      where: { userId },
+      relations: ["event", "event.category"],
+      order: { createdAt: "DESC" },
+    });
+
+    return favorites.map((f) => this.toResponse(f.event));
   }
 }
