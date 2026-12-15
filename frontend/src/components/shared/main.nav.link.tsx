@@ -7,7 +7,6 @@ import { MainNavItem } from "../../features/events/types";
 export function MainNavLink({ navItem }: { navItem: MainNavItem }) {
   const pathName = usePathname();
   const isActive = pathName === navItem.path;
-  console.log(pathName, navItem.path);
   return (
     <Link
       className={`${isActive ? "text-blue-600 underline" : ""}`}

@@ -18,6 +18,7 @@ export function BackButton({
   return (
     <div>
       <Button
+        variant="outline"
         onClick={() => {
           router.push(navVariant);
         }}

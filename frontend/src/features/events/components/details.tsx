@@ -19,7 +19,7 @@ export function EventDetails({ event }: { event: Event }) {
     <div className="space-y-6">
       <BackButton
         navVariant={isYourEvent ? "/events/my" : "/events/"}
-        buttonLabel={isYourEvent ? "To your created events" : "To all events"}
+        buttonLabel={isYourEvent ? "Created events" : "All events"}
       />
       <div>
         <div className="flex items-start justify-between">
