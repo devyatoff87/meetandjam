@@ -23,7 +23,7 @@ export const mainNavItems = [
   { label: "All events", path: `${mainPath}` },
   { label: "Created", path: `${mainPath}/my` },
   { label: "Joined", path: `${mainPath}/joined` },
-  { label: "Favourites", path: `${mainPath}/favourits` },
+  { label: "Favorites", path: `${mainPath}/favorites` },
 ] as const;
 
 export const categoryColors: Record<EventCategory, string> = {
