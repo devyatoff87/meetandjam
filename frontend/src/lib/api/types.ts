@@ -55,3 +55,13 @@ export type Participant =
 
 export type MessageResponse =
   paths["/events/leave"]["post"]["responses"][200]["content"]["application/json"];
+
+// ============================================================
+// FAVORITES
+// ============================================================
+
+export type FavoriteStatus =
+  paths["/events/{eventId}/favorite"]["get"]["responses"][200]["content"]["application/json"];
+
+export type FavoriteList =
+  paths["/events/favorites"]["get"]["responses"][200]["content"]["application/json"];
