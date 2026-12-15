@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";
 import { Edit, Trash } from "lucide-react";
-import { BackButton } from "./back.button";
+import { BackButton } from "../../../components/shared/back.button";
 
 const JoinForm = dynamic(() => import("./join.form"), { ssr: false });
 

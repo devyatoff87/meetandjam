@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { User, Plus, Key } from "lucide-react";
-import { mainNavItems } from "../constants";
+import { mainNavItems } from "../../features/events/constants";
 import { MainNavLink } from "./main.nav.link";
 
 export function Header() {

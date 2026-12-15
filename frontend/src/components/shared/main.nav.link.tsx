@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MainNavItem } from "../types";
+import { MainNavItem } from "../../features/events/types";
 
 export function MainNavLink({ navItem }: { navItem: MainNavItem }) {
   const pathName = usePathname();
