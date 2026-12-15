@@ -8,6 +8,7 @@ import type {
   MessageResponse,
   MembershipResponse,
   Participant,
+  FavoriteStatus,
 } from "@/lib/api/types";
 import { queryParamsBuilder } from "../../lib/utils";
 export function getEvents(query: EventsQuery = {}) {
@@ -80,4 +81,32 @@ export function leaveEvent(eventId: string, token: string) {
 
 export function getParticipants(eventId: string) {
   return apiFetch<Participant[]>(`/events/${eventId}/participants`);
+}
+
+export function getFavorite(eventId: string, token: string) {
+  return apiFetch<FavoriteStatus>(`/events/${eventId}/favorite`, { token });
+}
+
+export function getFavorites(token: string) {
+  return apiFetch<Event[]>(`/events/favorites`, { token });
+}
+
+export function addFavorite(eventId: string, token: string) {
+  return apiFetch<FavoriteStatus>(`/events/${eventId}/favorite`, {
+    method: "POST",
+    body: {
+      eventId,
+    },
+    token,
+  });
+}
+
+export function removeFavorite(eventId: string, token: string) {
+  return apiFetch<FavoriteStatus>(`/events/${eventId}/favorite`, {
+    method: "DELETE",
+    body: {
+      eventId,
+    },
+    token,
+  });
 }
