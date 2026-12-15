@@ -1,5 +1,6 @@
 import { EventCard } from "./card";
 import type { Event } from "../types";
+import { CardGrid } from "@/components/shared/card.grid";
 
 export function EventList({ events }: { events: Event[] }) {
   if (events.length === 0) {
@@ -7,10 +8,10 @@ export function EventList({ events }: { events: Event[] }) {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <CardGrid>
       {events.map((event) => (
         <EventCard key={event.id} event={event} />
       ))}
-    </div>
+    </CardGrid>
   );
 }
