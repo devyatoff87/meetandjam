@@ -3,52 +3,37 @@ import { Button } from "@/components/ui/button";
 import { useFavorite } from "../hooks/use.favorite";
 import { useAddFavorite } from "../hooks/use.favorite.add";
 import { useDeleteFavorite } from "../hooks/use.favorite.delete";
-import { useEffect, useState } from "react";
+import { useMe } from "../../auth/hooks/use-me";
+import { useRouter } from "next/navigation";
 
 export function FavoriteButton({ eventId }: { eventId: string }) {
   const mutationAdd = useAddFavorite();
   const mutationDelete = useDeleteFavorite();
   const { data, isPending } = useFavorite(eventId);
   const isFavorite = data?.isFavorite ? true : false;
-  const [notification, setShowNotification] = useState({
-    show: false,
-    notification: "",
-  });
+  const { data: me, isLoading: isMeLoading } = useMe();
+  const router = useRouter();
 
-  useEffect(() => {
-    if (mutationAdd.isSuccess)
-      setShowNotification({
-        show: true,
-        notification: "Saved succesfully",
-      });
+  function handleFavorite(e: React.MouseEvent<HTMLButtonElement>) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!me) {
+      router.push("/login/");
+    }
 
-    if (mutationDelete.isSuccess)
-      setShowNotification({
-        show: true,
-        notification: "Removed succesfully",
-      });
-
-    setTimeout(() => {
-      setShowNotification({
-        show: false,
-        notification: "",
-      });
-    }, 5000);
-  }, [mutationAdd.isSuccess, mutationDelete.isSuccess]);
-
-  function handleFavorite() {
     isFavorite ? mutationDelete.mutate(eventId) : mutationAdd.mutate(eventId);
   }
 
   return (
     <div className="relative flex flex-col items-end justify-end">
       <Button
-        className={isFavorite === true ? "bg-green-600" : "bg-black"}
+        size="lg"
+        variant="ghost"
         onClick={handleFavorite}
+        disabled={mutationDelete.isPending || mutationAdd.isPending}
       >
-        <Heart />
+        <Heart className={isFavorite ? "fill-green-700 stroke-green-700" : "stroke-gray-300"} />
       </Button>
-      <div className="top-4 text-green-600">{notification.notification}</div>
     </div>
   );
 }
