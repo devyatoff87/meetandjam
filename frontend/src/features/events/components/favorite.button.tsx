@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useFavorite } from "../hooks/use.favorite";
 import { useAddFavorite } from "../hooks/use.favorite.add";
 import { useDeleteFavorite } from "../hooks/use.favorite.delete";
-import { useMe } from "../../auth/hooks/use-me";
+import { useMe } from "../../auth/hooks/use.me";
 import { useRouter } from "next/navigation";
 
 export function FavoriteButton({ eventId }: { eventId: string }) {

@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRegister } from "../hooks/use-register";
+import { useRegister } from "../hooks/use.register";
 import { registerSchema, type RegisterFormValues } from "../auth.schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

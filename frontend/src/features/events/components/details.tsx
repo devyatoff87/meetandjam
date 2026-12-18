@@ -1,6 +1,6 @@
 "use client";
 import { Event } from "@/lib/api/types";
-import { useMe } from "@/features/auth/hooks/use-me";
+import { useMe } from "@/features/auth/hooks/use.me";
 import dynamic from "next/dynamic";
 import { Separator } from "@/components/ui/separator";
 import { JoinEvent } from "./join.event";

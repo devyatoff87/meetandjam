@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { RegisterForm } from "../components/register-form";
-import { useRegister } from "../hooks/use-register";
+import { RegisterForm } from "../components/register.form";
+import { useRegister } from "../hooks/use.register";
 import { ApiError } from "@/lib/api/errors";
 
 vi.mock("../hooks/use-register", () => ({

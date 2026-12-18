@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useMe } from "@/features/auth/hooks/use-me";
+import { useMe } from "@/features/auth/hooks/use.me";
 
 export default function PrivateLayout({ children }: { children: React.ReactNode }) {
   const query = useMe();

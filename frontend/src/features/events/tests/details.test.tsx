@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { EventDetails } from "../components/details";
-import { useMe } from "@/features/auth/hooks/use-me";
+import { useMe } from "@/features/auth/hooks/use.me";
 import { useDeleteEvent } from "../hooks/use.delete.event";
 import { mockEventDetails } from "./mocks";
 import useMembership from "../hooks/use.membership.event";

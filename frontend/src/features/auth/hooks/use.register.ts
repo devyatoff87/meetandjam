@@ -14,7 +14,7 @@ export function useRegister() {
     onSuccess: (data) => {
       setToken(data.token);
       queryClient.setQueryData(["me"], data.user);
-      router.push("/me");
+      router.push("/events");
     },
   });
 }

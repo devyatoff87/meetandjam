@@ -1,7 +1,7 @@
 "use client";
 
-import { useMe } from "@/features/auth/hooks/use-me";
-import { useLogout } from "@/features/auth/hooks/use-logout";
+import { useMe } from "@/features/auth/hooks/use.me";
+import { useLogout } from "@/features/auth/hooks/use.logout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Event } from "../types";
 import { FavoriteButton } from "./favorite.button";
 import { MetaInfo } from "./meta.info";
-import { useMe } from "../../auth/hooks/use-me";
+import { useMe } from "../../auth/hooks/use.me";
 
 export function EventCard({ event }: { event: Event }) {
   const { data: me, isLoading: isMeLoading } = useMe();
