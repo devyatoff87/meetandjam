@@ -17,10 +17,7 @@ export function EventDetails({ event }: { event: Event }) {
 
   return (
     <div className="space-y-6">
-      <BackButton
-        navVariant={isYourEvent ? "/events/my" : "/events/"}
-        buttonLabel={isYourEvent ? "Created events" : "All events"}
-      />
+      <BackButton />
       <div>
         <div className="flex items-start justify-between">
           <h1 className="text-3xl font-bold">{event.title}</h1>
@@ -28,7 +25,9 @@ export function EventDetails({ event }: { event: Event }) {
         </div>
 
         <div className="mt-2 flex gap-2">
-          <MetaInfo event={event} isYourEvent={isYourEvent} showIsYourEvent={true} />
+          {!isMeLoading && (
+            <MetaInfo event={event} isYourEvent={isYourEvent} showIsYourEvent={true} />
+          )}
         </div>
       </div>
 
