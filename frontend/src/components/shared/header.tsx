@@ -1,24 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { User, Plus, Key } from "lucide-react";
+import { User } from "lucide-react";
 import { mainNavItems } from "../../features/events/constants";
 import { MainNavLink } from "./main.nav.link";
+import { AuthMenu } from "../../features/auth/components/auth.menu";
+import { useMe } from "../../features/auth/hooks/use.me";
 
 export function Header() {
+  const { data: me, isLoading } = useMe();
+  const isMe = me ? true : false;
   return (
     <header className="mb-4 bg-blue-50">
       <div className="container mx-auto py-8">
         <div className="flex justify-between">
           <Link href="/events">Logo</Link>
           <div className="flex gap-8">
-            <Link className="flex" href="/events/create">
-              <span className="inline-block">Create event</span>
-              <Plus className="ml-1 w-4" />
-            </Link>
-            <Link href="">
-              <User></User>
-            </Link>
+            <Link href="#">About project</Link>
+            <Link href="#">Friends</Link>
+            {isMe ? (
+              <>
+                <AuthMenu
+                  me={me}
+                  triggerComponent={
+                    <Link href="#" className="flex items-center gap-1">
+                      <User />
+                    </Link>
+                  }
+                />
+              </>
+            ) : (
+              <Link href="/login">Login</Link>
+            )}
           </div>
         </div>
         <div className="mt-12 flex justify-center gap-8">
