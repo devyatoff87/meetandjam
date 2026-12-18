@@ -3,7 +3,7 @@
 import { EventCard } from "@/features/events/components/card";
 import { useMyEvents } from "@/features/events/hooks/use.my.events";
 
-export default function MyEvents() {
+export default function CreatedEvents() {
   const { data, isError, isLoading } = useMyEvents();
   const events = data?.events;
 
