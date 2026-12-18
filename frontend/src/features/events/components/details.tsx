@@ -28,7 +28,7 @@ export function EventDetails({ event }: { event: Event }) {
         </div>
 
         <div className="mt-2 flex gap-2">
-          <MetaInfo event={event} isYourEvent={isYourEvent} />
+          <MetaInfo event={event} isYourEvent={isYourEvent} showIsYourEvent={true} />
         </div>
       </div>
 

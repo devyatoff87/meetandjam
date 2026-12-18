@@ -3,9 +3,15 @@ import { Event } from "../types";
 import { categoryColors } from "../constants";
 import { cn } from "@/lib/utils";
 
-export function MetaInfo({ event, isYourEvent }: { event: Event; isYourEvent: boolean }) {
+type MetaInfoProps = {
+  event: Event;
+  isYourEvent: boolean;
+  showIsYourEvent?: boolean;
+};
+
+export function MetaInfo({ event, isYourEvent, showIsYourEvent = false }: MetaInfoProps) {
   return (
-    <>
+    <div className="flex gap-2">
       {event.category && (
         <Badge
           variant="outline"
@@ -14,7 +20,7 @@ export function MetaInfo({ event, isYourEvent }: { event: Event; isYourEvent: bo
           {event.category}
         </Badge>
       )}
-      {isYourEvent && <Badge variant="secondary">Your event</Badge>}
-    </>
+      {isYourEvent && showIsYourEvent && <Badge variant="secondary">Your event</Badge>}
+    </div>
   );
 }
