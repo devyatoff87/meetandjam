@@ -14,9 +14,8 @@ export function useDeleteFavorite() {
       return removeFavorite(eventId, token);
     },
     onSuccess: (_data, eventId) => {
-      console.log(_data);
       queryClient.invalidateQueries({ queryKey: ["favorites", eventId] });
-      queryClient.invalidateQueries({ queryKey: ["events"] });
+      queryClient.invalidateQueries({ queryKey: ["favorites"] });
     },
     onError: (error) => {
       console.log(error);
